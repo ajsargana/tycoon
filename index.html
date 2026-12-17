@@ -331,6 +331,27 @@ body[data-theme=blueprint] .modal.lp::before{content:"";position:absolute;inset:
 @keyframes ft{to{transform:translateY(-115vh) rotate(360deg)}}
 .lp-wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:clamp(14px,3vw,34px) clamp(12px,3vw,28px) 40px}
 .lp-narrow{max-width:640px}
+
+/* ---- limited-time Christmas landing (auto on 1 Dec - 2 Jan; ?xmas=1 previews, ?xmas=0 hides) ---- */
+body.xmas .lp-bg{background:radial-gradient(120% 80% at 50% -10%,#1f6b45 0%,#0f3d2b 38%,#0a1f2e 100%)}
+body.xmas .lp-bg .o1{background:#d62839}body.xmas .lp-bg .o2{background:#ffd166}body.xmas .lp-bg .o3{background:#2ec27e}
+body.xmas .lp-logo{background:linear-gradient(180deg,#fff 0%,#ffe9a8 45%,#ffb703 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 0 #8c1c2b) drop-shadow(0 8px 22px rgba(255,209,102,.45));position:relative;display:inline-block}
+body.xmas .lp-logo::before{content:"🎅";position:absolute;left:-.62em;top:-.5em;font-size:.55em;-webkit-text-fill-color:initial;transform:rotate(-18deg)}
+body.xmas .lp-tag{color:#ffe9a8}
+body.xmas .lp-card,body.xmas .lp-big,body.xmas .wcard{border-color:rgba(255,209,102,.35)}
+body.xmas .lp-big.online{background:linear-gradient(135deg,#d62839,#9d1226);box-shadow:0 8px 24px rgba(214,40,57,.45)}
+body.xmas .lp-big.priv{background:linear-gradient(135deg,#1e9e63,#0f6b43);box-shadow:0 8px 24px rgba(30,158,99,.4)}
+.xm-banner{display:none}
+body.xmas .xm-banner{display:block;margin:.2em auto 1em;max-width:560px;padding:.7em 1em;border-radius:16px;text-align:center;color:#fff;font-weight:800;
+ background:repeating-linear-gradient(135deg,#c1121f 0 14px,#a30f1a 14px 28px);border:2px solid #ffd166;box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.12)}
+.xm-banner small{display:block;font-weight:600;opacity:.92;margin-top:.15em}
+.xm-banner .cd{display:inline-block;background:#0f3d2b;border:1px solid #ffd166;border-radius:8px;padding:.05em .55em;margin:.35em .15em 0;font-variant-numeric:tabular-nums;color:#ffe9a8}
+.xm-banner .x{float:right;background:none;border:0;color:#fff;opacity:.7;cursor:pointer;font-size:1em}
+.snow{display:none}
+body.xmas .snow{display:block;position:absolute;top:-1.5em;left:var(--x);font-size:var(--s);color:#fff;opacity:.85;animation:snowf var(--d) linear var(--dl) infinite;text-shadow:0 0 6px rgba(255,255,255,.7)}
+@keyframes snowf{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(28px,55vh,0)}100%{transform:translate3d(-12px,110vh,0)}}
+@media (max-width:700px){body.xmas .snow:nth-child(n+14){display:none}body.xmas .lp-logo::before{left:-.4em}}
+@media (prefers-reduced-motion:reduce){body.xmas .snow{animation:none;display:none}}
 .lp-hero{text-align:center;margin:.4em 0 1.1em}
 .lp-logo{font-weight:900;font-size:clamp(2.6em,9vw,5em);letter-spacing:.06em;line-height:1;background:var(--lg);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(255,95,162,.35))}
 .lp-logo.sm{font-size:clamp(1.8em,6vw,2.8em)}
@@ -2125,7 +2146,15 @@ function showSetup(){
    upd();if(NET.code&&cfg.some(c=>c.conn)&&!autoT){lobby.autoEnd=Date.now()+90000;autoT=setInterval(tickAuto,1000);tickAuto()}else if(autoT&&!cfg.some(c=>c.conn)){clearInterval(autoT);autoT=null;const e=m.querySelector('.autos');if(e)e.textContent=''}};
   lobby={cfg,get n(){return n},update:upd1};
   const link=()=>shareBase()?`${shareBase()}?join=${NET.code}`:`Room code: ${NET.code}`;
-  const bg=`<div class="lp-bg"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>${['🎩','🚗','🏠','💰','🎲','🏨','🚢','🐕','🔑','👑'].map((e,i)=>`<b class="ft" style="--x:${(i*11+5)%92}%;--d:${15+i*2.1}s;--s:${1.3+(i%3)*.55}em;--dl:${-i*3.2}s">${e}</b>`).join('')}</div>`;
+  const XM_END=(()=>{const d=new Date(),y=d.getMonth()===0?d.getFullYear()-1:d.getFullYear();return new Date(y+1,0,3)})();
+  const xmasOn=()=>{const q=new URLSearchParams(location.search).get('xmas');if(q==='0')return false;if(q==='1')return true;
+    const n=new Date(),m=n.getMonth();return (m===11&&n.getDate()>=1||m===0&&n.getDate()<=2)&&localStorage.getItem('tycoon-xm-off')!==String(XM_END.getFullYear())};
+  const xmLeft=()=>{let ms=XM_END-new Date();if(ms<0||ms>40*864e5)ms=Math.max(0,new Date(new Date().getFullYear(),11,31,23,59,59)-new Date()+1000);const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;return d+'d '+h+'h '+m+'m'};
+  const xmBanner=()=>xmasOn()?`<div class="xm-banner"><button class="x" data-xmx="1" aria-label="Hide holiday banner">✕</button>🎄 Holiday Special · Limited Time 🎁<small>Snowy boards, festive fun, free to play with friends</small><span class="cd" id="xmcd">${xmLeft()}</span><small>left to play the Christmas edition</small></div>`:'';
+  const snow=()=>xmasOn()?Array.from({length:24},(_,i)=>`<i class="snow" style="--x:${(i*4.3+(i%5)*2)%98}%;--s:${.7+(i%4)*.35}em;--d:${9+(i%7)*2.3}s;--dl:${-(i*1.7)}s">${i%6===0?'🎄':'❄'}</i>`).join(''):'';
+  document.body.classList.toggle('xmas',xmasOn());
+  setInterval(()=>{const e=document.getElementById('xmcd');if(e)e.textContent=xmLeft()},30000);
+  const bg=`<div class="lp-bg"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>${(xmasOn()?['🎁','🎩','🔔','🏠','🎄','💰','⛄','🎲','🦌','👑']:['🎩','🚗','🏠','💰','🎲','🏨','🚢','🐕','🔑','👑']).map((e,i)=>`<b class="ft" style="--x:${(i*11+5)%92}%;--d:${15+i*2.1}s;--s:${1.3+(i%3)*.55}em;--dl:${-i*3.2}s">${e}</b>`).join('')}${snow()}</div>`;
   const nameBox=()=>`<div class="lp-card lp-id"><div class="lp-av" style="--pc:${jcol}">${EYES}</div><input id="hn" class="lp-in" placeholder="Your name" maxlength="14" value="${esc(uname)}" autocomplete="off" spellcheck="false"><div class="lp-cols">${PAL.slice(0,8).map(k=>`<button class="pc ${k===jcol?'on':''}" data-jc="${k}" style="background:${k}" aria-label="Colour"></button>`).join('')}</div></div>`;
   const worldCards=()=>`<div class="lp-ww"><button class="lp-ar l" data-sc="-1" aria-label="Previous worlds">‹</button><button class="lp-ar r" data-sc="1" aria-label="More worlds">›</button><div class="wcards lp-worlds">${WORLDS.map(w=>`<button class="wcard ${W.id===w.id?'act':''}" data-w="${w.id}"><div class="wart" style="background:linear-gradient(135deg,${w.a[0]},${w.a[1]})">${window.ART&&ART.SCENE[w.id]?`<div class="scene">${ART.SCENE[w.id]}</div>`:''}<span>${w.coll}</span></div><b>${w.name}</b><small>${w.desc}</small></button>`).join('')}</div></div>`;
   const wwFix=()=>{const ww=m.querySelector('.lp-ww');if(!ww)return;const sc=ww.querySelector('.lp-worlds'),act=sc.querySelector('.wcard.act');
@@ -2135,9 +2164,10 @@ function showSetup(){
   const needName=()=>{const v=(uname||'').trim();if(v)return v;const i=m.querySelector('#hn');if(i){i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');i.focus()}toast('Type your name first');return ''};
   /* ---------- screens ---------- */
   const draw=()=>{
+   document.body.classList.toggle('xmas',xmasOn());
    let h='';
    if(mode==='home'){
-    h=bg+`<div class="lp-wrap"><div class="lp-hero"><div class="lp-logo">TYCOON</div><div class="lp-tag">${esc((W&&W.tag)||'Buy it. Build it. Bankrupt everyone.')}</div></div>
+    h=bg+`<div class="lp-wrap">${xmBanner()}<div class="lp-hero"><div class="lp-logo">TYCOON</div><div class="lp-tag">${esc((W&&W.tag)||'Buy it. Build it. Bankrupt everyone.')}</div></div>
     ${nameBox()}
     <div class="lp-sec">Pick a world</div>${worldCards()}
     <div class="lp-cta"><button class="lp-big online" data-cta="mm"><span class="ic">⚡</span><b>Play Online</b><small>Jump into a match in seconds</small></button><button class="lp-big priv" data-cta="pr"><span class="ic">🔒</span><b>Private Room</b><small>Invite friends with a code or link</small></button></div>
@@ -2216,6 +2246,7 @@ function showSetup(){
    else if(D.own){setOwn(D.own);draw()}
    else if(D.t){setTheme(D.t);draw()}
    else if(D.sc){const sc=m.querySelector('.lp-worlds');if(sc){const from=sc.scrollLeft,to=Math.max(0,Math.min(sc.scrollWidth-sc.clientWidth,from+(+D.sc)*sc.clientWidth*.8)),t0=Date.now();clearInterval(sc._a);sc._a=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/320),e=1-Math.pow(1-k,3);sc.scrollLeft=from+(to-from)*e;sc.dispatchEvent(new Event('scroll'));if(k>=1)clearInterval(sc._a)},16)}}
+   else if(D.xmx){try{localStorage.setItem('tycoon-xm-off',String(XM_END.getFullYear()))}catch(_){}draw()}
    else if(D.help){const hb=$('#helpBtn');if(hb)hb.click()}
    else if(D.cta==='mm'){if(!needName())return;try{localStorage.setItem('tycoon-name',uname.trim())}catch(_){}startMM()}
    else if(D.cta==='pr'){mode='pr';jmsg='';draw()}
