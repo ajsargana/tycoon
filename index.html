@@ -582,6 +582,11 @@ body[data-theme=retro] .actbar .btn{font-size:.7em;border-radius:0}
 #tmr.low{background:#c0392b;color:#fff;animation:pulse .6s infinite alternate}
 @keyframes pulse{to{transform:scale(1.08)}}
 #awaybar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:90;background:#8e44ad;color:#fff;padding:.7em 1.1em;border-radius:14px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+#debtbar{position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:80;display:none;flex-direction:column;gap:.35em;align-items:center;text-align:center;background:#7a1f1f;color:#fff;border:2px solid #ff8a80;border-radius:14px;padding:.55em .9em;box-shadow:0 8px 28px rgba(0,0,0,.55);font-size:13px;width:min(560px,92vw)}
+#debtbar .dbt{font-size:1.1em}#debtbar .dbs{opacity:.9;font-size:.92em}#debtbar .dbb{display:flex;gap:.5em;flex-wrap:wrap;justify-content:center}
+#tmrPlus{margin-left:.5em;font-weight:800;border-radius:99px;border:0;padding:.25em .8em;background:#27ae60;color:#fff;cursor:pointer}
+#mobTrade{position:fixed;top:8px;right:8px;z-index:70;display:none;box-shadow:0 4px 14px rgba(0,0,0,.45);border-radius:99px;padding:.5em .95em;font-size:14px}
+.mu{all:unset;cursor:pointer;opacity:.4;font-size:.95em;margin-left:.25em}.mu:hover{opacity:1;transform:scale(1.2)}.mu.on{opacity:1}
 #mobBar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;gap:8px;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.65) 40%)}
 #mobBar .btn{flex:1;max-width:210px;padding:.85em .6em;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 @media(max-width:700px){body{padding-bottom:70px}}
@@ -1150,7 +1155,7 @@ function render(){
  const MEP=myP();
  $('#players').innerHTML=G.players.map((p,i)=>{
   const chips=T.filter(t=>t.owner===p.id).sort((a,b)=>a.i-b.i).map(t=>`<i class="chip ${t.mort?'m':''}" style="background:var(--g-${t.group});${t.mort?'border-color:var(--g-'+t.group+')':''}" data-ti="${t.i}" title="${esc(t.name)}"></i>`).join('');
-  return`<div class="pl ${i===G.cur&&p.alive?'cur':''} ${p.alive?'':'dead'} ${(MEP&&p.id===MEP.id)?'me':''}" data-pid="${p.id}" style="--pc:${p.color}">${(MEP&&p.id===MEP.id)?'<button class="door" data-door="1" data-plain="1" title="Leave the game">🚪</button>':''}<div class="av">${EYES}<b class="tk">${p.emoji}</b></div><div class="nm">${p.owner&&NET.role!=='local'?'<span class="crown" title="Room owner">👑</span>':''}${esc(p.name)} <em>${p.away?'📡':(p.ai&&!R.room)?'🤖':'👤'}${p.quit&&!p.alive?' 👀':''}${p.jail?' ⛓️':''}${p.goojf.length?' 🎟️×'+p.goojf.length:''}</em>${canKick(p)?`<button class="kb" data-kick="${p.id}" title="Vote to kick ${esc(p.name)}">🥾</button>`:''}</div><div class="cash">${p.alive?$$(p.cash):'OUT'}</div><div class="chips">${chips}</div></div>`}).join('');
+  return`<div class="pl ${i===G.cur&&p.alive?'cur':''} ${p.alive?'':'dead'} ${(MEP&&p.id===MEP.id)?'me':''}" data-pid="${p.id}" style="--pc:${p.color}">${(MEP&&p.id===MEP.id)?'<button class="door" data-door="1" data-plain="1" title="Leave the game">🚪</button>':''}<div class="av">${EYES}<b class="tk">${p.emoji}</b></div><div class="nm">${p.owner&&NET.role!=='local'?'<span class="crown" title="Room owner">👑</span>':''}${esc(p.name)} <em>${p.away?'📡':(p.ai&&!R.room)?'🤖':'👤'}${p.quit&&!p.alive?' 👀':''}${p.jail?' ⛓️':''}${p.goojf.length?' 🎟️×'+p.goojf.length:''}</em>${(MEP&&p.id!==MEP.id)?`<button class="mu ${MUTED.has(p.name.toLowerCase())?'on':''}" data-mute="${p.id}" title="${MUTED.has(p.name.toLowerCase())?'Unmute':'Mute'} ${esc(p.name)}">${MUTED.has(p.name.toLowerCase())?'🔇':'🔈'}</button>`:''}${canKick(p)?`<button class="kb" data-kick="${p.id}" title="Vote to kick ${esc(p.name)}">🥾</button>`:''}</div><div class="cash">${p.alive?$$(p.cash):'OUT'}</div><div class="chips">${chips}</div></div>`}).join('');
  const a=actor(),mp=myP();$('#tradeBtn').disabled=!(mp&&mp.alive&&!mp.quit)||alive().length<2;drawPop();vUI();applyHL();
  if(NET.role==='client'&&!NET.localWait){const b=$('#mainBtn');b.disabled=true;const me=G.players[NET.me];b.textContent=me&&!me.alive?'👀 Spectating':`⏳ ${G.players[G.cur].name}'s turn`}
  if(NET.redraw)NET.redraw();
@@ -1166,7 +1171,7 @@ function waitLocal(p,label){
 }
 function idleBtn(txt){const b=$('#mainBtn');b.disabled=true;const me=myP();b.textContent=me&&!me.alive?'👀 Spectating':txt;G.waitingFor=null}
 /* ask(): route a prompt to whoever controls player p (this device, or a remote peer) */
-const fbFor=spec=>spec.kind==='modal'?spec.opts.buttons[spec.opts.buttons.length-1].value:spec.kind==='manage'?'done':spec.kind==='buy'?'auc':undefined;
+const fbFor=spec=>spec.kind==='modal'?spec.opts.buttons[spec.opts.buttons.length-1].value:(spec.kind==='manage'||spec.kind==='debt')?'done':spec.kind==='buy'?'auc':undefined;
 async function ask0(p,spec){
  if(p.quit||!p.alive)return fbFor(spec);
  if(p.remote)return remoteAsk(p,spec);
@@ -1174,6 +1179,7 @@ async function ask0(p,spec){
  if(spec.kind==='modal')return modal(spec.opts);
  if(spec.kind==='wait')return waitLocal(p,spec.label);
  if(spec.kind==='manage')return manage(p,spec.need);
+ if(spec.kind==='debt')return debtWait(p,spec);
  if(spec.kind==='buy')return waitBuy(p,spec);
 }
 /* turn timer: an online human who does not answer in time gets the safe default; 3 timeouts in a row marks them away */
@@ -1182,19 +1188,22 @@ async function ask(p,spec){
  const ms=(R.timer|0)*1000,online=NET.role==='host'&&NET.conns.length>0;
  if(!online||!ms||p.ai||p.quit||!p.alive)return ask0(p,spec);
  const lim=ms;
- G.deadline=Date.now()+lim;G.dlp=p.id;scheduleSync();
- let to,forced=false;
- const kill=new Promise(res=>{to=WT(()=>{forced=true;p.strikes=(p.strikes||0)+1;
+ G.deadline=Date.now()+lim;G.dlp=p.id;G.grants=0;scheduleSync();
+ let to,forced=false,over=false;const dlAt=G.deadline;
+ const kill=new Promise(res=>{const chk=()=>{if(over)return;
+  const dl=(G.dlp===p.id&&G.deadline)?G.deadline:dlAt;
+  if(Date.now()<dl-20){to=WT(chk,Math.min(500,dl-Date.now()+30));return}
+  forced=true;p.strikes=(p.strikes||0)+1;
   log(`⏱️ ${pn(p)} ran out of time`,'#c0392b');
   if(p.remote){NET.pending.forEach(e=>{if(e.pid===p.id)e.res(e.fb)});try{p.conn.send({t:'abort'})}catch(_){}}else abortLocal();
   if(p.strikes>=3){p.away=true;p.awaySince=Date.now();log(`💤 ${pn(p)} seems away — turns are skipped until they come back`,'#c0392b');try{if(p.remote)p.conn.send({t:'away'})}catch(_){}}
-  res(fbFor(spec))},lim)});
+  res(fbFor(spec))};to=WT(chk,Math.min(500,lim))});
  try{const v=await Promise.race([ask0(p,spec),kill]);return forced?fbFor(spec):v}
- finally{WT.clear(to);G.deadline=0;if(!forced)p.strikes=0;scheduleSync()}
+ finally{over=true;WT.clear(to);G.deadline=0;if(!forced)p.strikes=0;scheduleSync()}
 }
 function remoteAsk(p,spec){return new Promise(res=>{
  const id=++NET.seq;
- const fb=spec.kind==='modal'?spec.opts.buttons[spec.opts.buttons.length-1].value:spec.kind==='manage'?'done':spec.kind==='buy'?'auc':undefined;
+ const fb=fbFor(spec);
  NET.pending.set(id,{pid:p.id,fb,spec,res:v=>{NET.pending.delete(id);if(spec.kind==='wait')G.waitingFor=null;if(spec.kind==='manage')G.forced=null;render();res(v)}});
  if(spec.kind==='wait')G.waitingFor=p.id;if(spec.kind==='manage')G.forced=p.id;
  render();p.conn.send({t:'ask',id,spec});
@@ -1237,7 +1246,8 @@ async function pay(p,amt,to){
  if(amt<=0)return true;
  if(p.cash<amt){
   if(p.ai)aiLiquidate(p,amt);
-  else{setStatus(`<b>${esc(p.name)}</b> must raise ${$$(amt-p.cash)}`);await ask(p,{kind:'modal',opts:{title:'⚠️ You owe '+$$(amt),body:'<p>You need '+$$(amt-p.cash)+' more. Sell buildings or mortgage properties to raise it.</p>',buttons:[{label:'Open Manage',value:1}]}});await ask(p,{kind:'manage',need:amt})}
+  else{setStatus(`💸 <b>${esc(p.name)}</b> owes ${$$(amt)}${to?' to <b>'+esc(to.name)+'</b>':''} and must raise ${$$(amt-p.cash)} — mortgage, sell buildings or trade`);
+   const r=await ask(p,{kind:'debt',need:amt,toName:to?to.name:'the bank'});if(r==='bankrupt'){bankrupt(p,to);return false}}
  }
  if(p.cash>=amt){p.cash-=amt;if(to)to.cash+=amt;else if(R.vacationTax&&G){G.pot=(G.pot||0)+amt;refreshPark()}sfx.pay();floatTxt(p.pos,'-'+$$(amt),'#ff6b6b');if(to)burst(p.pos,['💸'],7);if(to)setTimeout(()=>floatTxt(to.pos,'+'+$$(amt),'#5dff9a'),400);render();return true}
  bankrupt(p,to);return false;
@@ -1252,6 +1262,21 @@ function bankrupt(p,to){
  if(to){to.cash+=p.cash;to.goojf.push(...p.goojf)}else p.goojf.forEach(k=>G.decks[k].push(GOOJF[k]));
  p.goojf=[];p.cash=0;p.alive=false;sfx.jail();render();
 }
+
+/* =============================== DEBT: raise the money from the board, then the payee is paid directly =============================== */
+function debtWait(p,spec){return new Promise(res=>{
+ const need=+spec.need||0,toN=String(spec.toName||'the bank');
+ let bar=document.getElementById('debtbar');if(!bar){bar=el('div');bar.id='debtbar';document.body.append(bar)}
+ let fin=false,iv=0;
+ const paint=()=>{const short=Math.max(0,need-p.cash);const h=`<div class="dbt">💸 You owe <b>${$$(need)}</b> to <b>${esc(toN)}</b> · you have <b>${$$(p.cash)}</b> · still need <b>${$$(short)}</b></div><div class="dbs">Tap your properties on the board to mortgage them or sell ${esc(V.hn.toLowerCase())}s — the moment you have enough, ${esc(toN)} is paid automatically. You can also trade.</div><div class="dbb"><button class="btn sm" data-d="trade">🤝 Trade</button><button class="btn sm danger" data-d="bk">Declare bankruptcy</button></div>`;if(bar._h!==h){bar._h=h;bar.innerHTML=h}};
+ const done=v=>{if(fin)return;fin=true;clearInterval(iv);ABORTS.delete(ab);bar.style.display='none';bar._h='';res(v)};
+ const ab=()=>done('done');ABORTS.add(ab);
+ bar.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.d==='trade'){tradeHub(p);return}
+  if(b.dataset.d==='bk'){const v=await modal({title:'Declare bankruptcy?',body:`<p>You give up everything you own${toN==='the bank'?' to the bank':' to <b>'+esc(toN)+'</b>'} and watch the rest of the game.</p>`,buttons:[{label:'Keep fighting',value:0,cls:'sec'},{label:'Declare bankruptcy',value:1,cls:'danger'}]});if(v===1)done('bankrupt')}};
+ iv=setInterval(()=>{if(p.cash>=need)done('paid');else paint()},250);
+ paint();bar.style.display='flex';
+})}
 
 /* =============================== BUILDING / MORTGAGE =============================== */
 function canBuild(p,t){if(t.type!=='prop'||t.owner!==p.id||t.mort||!ownsAll(p.id,t.group)||t.h>=5||p.cash<t.hc)return false;
@@ -1813,7 +1838,7 @@ function hostOpenRoom(onReady){
 }
 /* per-connection flood limit: at most `n` messages of one kind per window */
 function flooded(c,kind,n,ms){const now=Date.now(),b=c._rl||(c._rl={}),a=(b[kind]||(b[kind]=[])).filter(t=>now-t<ms);a.push(now);b[kind]=a;return a.length>n}
-const BUILD='2026-12-16c';
+const BUILD='2026-12-17a';
 function hostMsg(c,d){
  if(!d||typeof d!=='object'||typeof d.t!=='string')return;
  c._seen=Date.now();
@@ -1841,7 +1866,7 @@ function hostMsg(c,d){
   }
   if(G&&G.players){const nm=String(d.name||'').trim().toLowerCase();
    const held=G.players.filter(x=>x.tok&&!x.ai&&x.alive&&!x.quit);
-   const pick=held.find(x=>nm&&x.name.trim().toLowerCase()===nm)||(()=>{const a=held.filter(x=>x.away||!x.conn||!x.conn.open);return a.length===1?a[0]:null})();
+   const pick=held.find(x=>nm&&x.name.trim().toLowerCase()===nm)||(()=>{const a=held.filter(x=>x.away||!x.conn||!x.conn.open).sort((x,y)=>(x.awaySince||0)-(y.awaySince||0));return a.length?a[0]:null})();
    if(pick){hostRejoin(c,pick);return}}
   if(G||!lobby){c.send({t:'full'});return}
   const seat=lobby.cfg.findIndex((s,i)=>i>0&&i<lobby.n&&s.type!=='human'&&!s.conn);
@@ -1851,7 +1876,7 @@ function hostMsg(c,d){
   c.send({t:'welcome',seat,color:s.color,tok:s.tok});c.send({t:'rules',R,world:W.id});lobby.update();
  }else if(d.t==='ans'){const e=NET.pending.get(d.id);if(e&&e.pid===c.pid)e.res(d.v)}
  else if(d.t==='chat'){if(flooded(c,'chat',5,8000))return;const p=G&&G.players[c.pid],m=String(d.m||'').slice(0,200).trim();if(!m)return;const x={n:p?p.name:'Guest',e:p?p.emoji:'💬',c:p?p.color:'#888'};addChat(x.n,x.e,x.c,m);bcast({t:'chat',n:x.n,e:x.e,c:x.c,m});botReply(m,x.n)}
- else if(d.t==='vjoin'){if(!c.peer||c.vid)return;const first=!VC.ids.size;c.vid=c.peer;c.send({t:'vlist',ids:[...VC.ids]});VC.ids.add(c.peer);const pl=G&&G.players?G.players[c.pid]:null,nm=pl?pl.name:'Someone';bcast({t:'vnew',id:c.peer,n:nm,first});if(first)vRing(nm);vUI()}
+ else if(d.t==='vjoin'){if(!c.peer||c.vid)return;const first=!VC.ids.size;c.vid=c.peer;c.send({t:'vlist',ids:[...VC.ids],nm:VC.nm});VC.ids.add(c.peer);const pl=G&&G.players?G.players[c.pid]:null,nm=pl?pl.name:'Someone';VC.nm[c.peer]=nm;bcast({t:'vnew',id:c.peer,n:nm,first});if(first)vRing(nm);vUI()}
  else if(d.t==='vleave'){if(c.vid){VC.ids.delete(c.vid);bcast({t:'vgone',id:c.vid});c.vid=null}vUI()}
  else if(d.t==='resume'){c._hello=true;const p=G&&G.players?G.players[+d.seat]:null;
   if(!p||!p.resumable||p.remote){c.send({t:'full'});return}
@@ -1860,11 +1885,19 @@ function hostMsg(c,d){
  else if(d.t==='resign'){const p=G&&G.players?G.players[c.pid]:null;if(p)resignPlayer(p)}
  else if(d.t==='kick'&&c.pid!=null)hostKick(c.pid,+d.tid)
  else if(d.t==='vcast'&&c.pid!=null)handleVote(c.pid,d.id,!!d.v)
+ else if(d.t==='grant'){if(c.pid!=null&&G&&G.players&&!flooded(c,'grant',3,10000))grantTime(c.pid)}
  else if(d.t==='cmd'){const p=G&&G.players[c.pid];if(p&&p.alive&&'bsmu'.includes(String(d.a)[0]||'-')&&String(d.a).length===1&&!flooded(c,'cmd',20,3000))applyCmd(p,d.a,+d.i)}
  else if(d.t==='rpc'){const p=G&&G.players[c.pid];
   if(!p||!p.alive||p.quit)return c.send({t:'rpcres',id:d.id,v:false});
   c.send({t:'rpcres',id:d.id,v:hostRpc(p,String(d.c||''),d.o)})}
 }
+/* any other player can give a slow or absent player one more minute */
+function grantTime(fromPid){
+ const who=G&&G.players?G.players[fromPid]:null;if(!who||!who.alive||who.quit||who.ai)return false;
+ if(G.deadline&&G.deadline>Date.now()&&G.dlp!==fromPid&&(G.grants||0)<6){const t=G.players[G.dlp];G.deadline+=60000;G.grants=(G.grants||0)+1;log(`⏱️ ${pn(who)} gave ${t?pn(t):'the player'} +1 minute`,'#27ae60');toast(`⏱️ ${who.name} gave ${t?t.name:'them'} +1 min`);scheduleSync();return true}
+ const a=G.players.find(q=>q.alive&&!q.quit&&q.away&&q.id!==fromPid&&q.tok&&!q.conn&&q.awaySince);
+ if(a){a.awaySince+=60000;log(`⏱️ ${pn(who)} gave ${pn(a)} +1 minute to reconnect`,'#27ae60');toast(`⏱️ ${who.name} gave ${a.name} +1 min to reconnect`);return true}
+ return false}
 const genTok=()=>Array.from({length:16},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
 const initMsg=p=>({t:'init',me:p.id,world:W.id,R,players:G.players.map(q=>({id:q.id,name:q.name,ai:q.ai,color:q.color,emoji:q.emoji,owner:q.owner}))});
 function hostRejoin(c,p){
@@ -2012,6 +2045,7 @@ async function handleAsk(d){
  if(s.kind==='modal')v=await modal(cleanOpts(s.opts));
  else if(s.kind==='wait')v=await waitLocal(G.players[NET.me],cleanHTML(s.label));
  else if(s.kind==='manage')v=await manage(G.players[NET.me],s.need);
+ else if(s.kind==='debt')v=await debtWait(G.players[NET.me],s);
  else if(s.kind==='buy')v=await waitBuy(G.players[NET.me],s);
  else if(s.kind==='counter')v=await counterUI(G.players[NET.me],s.o);
  if(NET.activeAsk===d.id)NET.activeAsk=null;
@@ -2025,7 +2059,7 @@ function clientMsg(d){
   case 'away':NET.away=true;{const b=document.getElementById('awaybar')||Object.assign(document.createElement('div'),{id:'awaybar'});b.innerHTML='💤 You were marked away because the timer ran out. <b>Tap here to jump back in.</b>';document.body.append(b)}break;
   case 'tok':if(d.tok){NET.tok=String(d.tok).slice(0,32);try{localStorage.setItem('tycoon-rejoin',JSON.stringify({code:NET.code,tok:NET.tok,name:NET.myname,color:NET.mycolor,t:Date.now()}))}catch(_){}}break;
   case 'welcome':NET.me=d.seat;if(d.tok){NET.tok=String(d.tok).slice(0,32);try{localStorage.setItem('tycoon-rejoin',JSON.stringify({code:NET.code,tok:NET.tok,name:NET.myname,color:NET.mycolor,t:Date.now()}))}catch(_){}}break;
-  case 'init':clientInit(d);break;
+  case 'init':clientInit(d);if(window.REJOIN&&!NET._rjDone){NET._rjDone=1;toast('✅ Reconnected — you are back in your seat')}break;
   case 'auc':showAuc(d.a);break;
   case 'wait':if(NET.onStatus)NET.onStatus(String(d.m||''));toast(String(d.m||''));break;
   case 'state':applyState(d);break;
@@ -2050,8 +2084,8 @@ function clientMsg(d){
   case 'resumed':NET.me=d.me;NET.role='client';if(NET.resumeCb)NET.resumeCb(true);break;
   case 'trade':G.trades=G.trades||[];G.trades.push(d.r);renderTrades();break;
   case 'offers':MYOFFERS=(Array.isArray(d.list)?d.list:[]).map(o=>({id:+o.id,from:+o.from,to:+o.to,give:(o.give||[]).map(Number),get:(o.get||[]).map(Number),gc:+o.gc||0,rc:+o.rc||0,n:+o.n||0}));updateOfferUI();break;
-  case 'vlist':d.ids.forEach(id=>vCall(id));break;
-  case 'vnew':VC.ids.add(d.id);if(d.first)vRing(d.n);vUI();break;
+  case 'vlist':if(d.nm&&typeof d.nm==='object')Object.keys(d.nm).forEach(k=>{VC.nm[k]=String(d.nm[k]).slice(0,20)});d.ids.forEach(id=>vCall(id));break;
+  case 'vnew':VC.ids.add(d.id);VC.nm[d.id]=String(d.n||'').slice(0,20);if(d.first)vRing(d.n);vUI();break;
   case 'vgone':VC.ids.delete(d.id);vUI();break;
   case 'win':sfxRaw.win();showWin(d.n,d.e,d.c,d.k);break;
  }
@@ -2125,15 +2159,16 @@ function showSetup(){
  const qs=new URLSearchParams(location.search);
  let mode=qs.get('join')?'join':'home',n=4;
  const cfg=names.map((nm,i)=>({name:nm,type:i?'bot':'human',conn:null,joined:null,color:PAL[i]}));
- let jn='',jc=(qs.get('join')||'').toUpperCase(),jmsg='',jcol=localStorage.getItem('tycoon-col')||PAL[1],uname='';
+ let jn='',jc=(qs.get('join')||'').toUpperCase(),jmsg='',jcol=localStorage.getItem('tycoon-col')||PAL[1],uname=(()=>{try{return(localStorage.getItem('tycoon-name')||'').slice(0,14)}catch(_){return''}})();
  cfg[0].color=jcol;
  let rj=null;try{rj=window.REJOIN||null}catch(_){}
+ jn=uname;
  if(rj){mode='join';jn=rj.name||jn;jc=rj.code;jcol=rj.color||jcol;jmsg='Reconnecting to your game…'}
  return custom((m,close)=>{
   m.classList.add('setup','lp');NET.closeSetup=close;NET.onRules=()=>{const x=m.querySelector('#jrules');if(x)x.innerHTML=NET.Rv?rulesBox(false,NET.Rv,false):''};
   /* ---------- matchmaking state ---------- */
   let mmT=null,mm=null;
-  const mmClose=()=>{if(mmT){clearInterval(mmT);mmT=null}if(mm&&mm.code&&RELAY){try{fetch(RB+'/r/mm/close',{method:'POST',body:JSON.stringify({code:mm.code}),keepalive:true})}catch(_){}}};
+  const mmClose=()=>{if(mmT){clearInterval(mmT);mmT=null}if(mm&&mm.annT){clearInterval(mm.annT);mm.annT=null}if(mm&&mm.code&&RELAY){try{fetch(RB+'/r/mm/close',{method:'POST',body:JSON.stringify({code:mm.code}),keepalive:true})}catch(_){}}};
   const upd0=()=>m.querySelectorAll('.sst').forEach(e=>{const c=cfg[+e.dataset.i];e.innerHTML=c.joined?`✅ <b>${esc(c.joined)}</b> joined`:'⏳ open seat — waiting for a friend…'});
   const upd=()=>{upd0();m.querySelectorAll('.prow[data-i]').forEach(r=>r.style.setProperty('--pc',cfg[+r.dataset.i].color))};
   const sendRulesAll=()=>cfg.forEach(c=>{if(c.conn&&c.conn.open)c.conn.send({t:'rules',R,world:W.id})});
@@ -2142,7 +2177,7 @@ function showSetup(){
    const nm=[(cfg[0].name||'').trim()||'Host',...cfg.filter((c,i)=>i>0&&c.joined).map(c=>c.joined)];cfg.forEach(c=>{if(c.conn&&c.conn.open)c.conn.send({t:'lobby',s:left,names:nm})});
    if(left<=0){clearInterval(autoT);autoT=null;const g=m.querySelector('[data-go]');if(g)g.click()}};
   const upd1=()=>{
-   if(mode==='mm'){if(mm&&!mm.guest){const real=cfg.filter((c,i)=>i>0&&c.joined).length;if(real>mm.real){mm.real=real;mm.end=Math.min(mm.max,Math.max(mm.end,Date.now()+3500));if(real>=3)mm.end=Date.now()}}return}
+   if(mode==='mm'){if(mm&&!mm.guest){const real=cfg.filter((c,i)=>i>0&&c.joined).length;if(real>mm.real){mm.real=real;mm.end=Math.min(mm.max,Math.max(mm.end,Date.now()+9000));if(real>=3)mm.end=Date.now()}}return}
    upd();if(NET.code&&cfg.some(c=>c.conn)&&!autoT){lobby.autoEnd=Date.now()+90000;autoT=setInterval(tickAuto,1000);tickAuto()}else if(autoT&&!cfg.some(c=>c.conn)){clearInterval(autoT);autoT=null;const e=m.querySelector('.autos');if(e)e.textContent=''}};
   lobby={cfg,get n(){return n},update:upd1};
   const link=()=>shareBase()?`${shareBase()}?join=${NET.code}`:`Room code: ${NET.code}`;
@@ -2161,7 +2196,7 @@ function showSetup(){
    const upd=()=>{const l=sc.scrollLeft>6,r=sc.scrollLeft+sc.clientWidth<sc.scrollWidth-6;ww.classList.toggle('cl',l);ww.classList.toggle('cr',r);
     if(r){let hid=0;const lim=sc.getBoundingClientRect().right-12;sc.querySelectorAll('.wcard').forEach(c=>{if(c.getBoundingClientRect().right>lim)hid++});ww.querySelector('.lp-ar.r').textContent=hid?`+${hid} ›`:'›'}};
    sc.addEventListener('scroll',upd,{passive:true});if(act&&!ww._ini){ww._ini=1;const keep=m.scrollTop;sc.scrollLeft=Math.max(0,act.offsetLeft-(sc.clientWidth-act.offsetWidth)/2);m.scrollTop=keep}upd();setTimeout(upd,120)};
-  const needName=()=>{const v=(uname||'').trim();if(v)return v;const i=m.querySelector('#hn');if(i){i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');i.focus()}toast('Type your name first');return ''};
+  const needName=()=>{const v=(uname||'').trim();if(v){try{localStorage.setItem('tycoon-name',v)}catch(_){}return v}const i=m.querySelector('#hn');if(i){i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');i.focus()}toast('Type your name first');return ''};
   /* ---------- screens ---------- */
   const draw=()=>{
    document.body.classList.toggle('xmas',xmasOn());
@@ -2198,7 +2233,7 @@ function showSetup(){
   const mmNow=()=>{ /* who is visible in the 4 slots right now */
    if(!mm)return[null,null,null,null];
    if(mm.guest){const a=(NET.lobbyNames||[]).slice(0,4);while(a.length<4)a.push(null);return a}
-   const t=Date.now();return [(uname||'').trim(),...[1,2,3].map(i=>cfg[i].joined||(mm.at&&t>=mm.at[i]?mm.names[i]:null))]};
+   const t=Date.now();return [(uname||'').trim(),...[1,2,3].map(i=>cfg[i].joined||(mm.end&&mm.end-t<=5200-i*1300?mm.names[i]:null))]};
   function mmPaint(){
    const v=mmNow();m.querySelectorAll('.mm-slot').forEach(e=>{const i=+e.dataset.s,nm=v[i],on=!!nm;if(e._n!==nm){e._n=nm;e.classList.toggle('on',on);e.innerHTML=slotHTML(nm,i)}});
    const msg=m.querySelector('#mmmsg');if(msg&&mm)msg.textContent=mm.msg;
@@ -2215,7 +2250,7 @@ function showSetup(){
    if(Date.now()>=mm.end){mmClose();mm.end=0;mm.msg='Match found!';doGo()}
   };
   const armHost=()=>{ /* starts the countdown; seats nobody takes fill up with "players" */
-   const t=Date.now();mm.guest=false;mm.t0=t;mm.end=t+9000;mm.max=t+20000;mm.real=0;mm.msg='Waiting for players…';
+   const t=Date.now();mm.guest=false;mm.t0=t;mm.end=t+22000;mm.max=t+40000;mm.real=0;mm.msg='Looking for real players…'; /* real people get a long head start; seats still empty at the end are filled with bots */
    mm.at=[0,0,0,0].map((_,i)=>i?t+1200+Math.random()*5800:0);
   };
   const startMM=()=>{
@@ -2228,7 +2263,7 @@ function showSetup(){
    if(!RELAY){ /* no matchmaking server on this link: a short search, then the table fills up */
     WT(()=>{if(mm&&mode==='mm'&&!mm.end&&!mm.code)armHost(),mm.end=Date.now()+5500,mm.max=mm.end,mm.at=[0,0,0,0].map((_,i)=>i?Date.now()+800+Math.random()*3500:0)},1500);return}
    const find=()=>fetch(RB+'/r/mm/find',{cache:'no-store'}).then(r=>r.json()).catch(()=>({}));
-   const asHost=()=>{if(!mm||mode!=='mm')return;hostOpenRoom(code=>{if(!mm||mode!=='mm')return;mm.code=code;armHost();try{fetch(RB+'/r/mm/open',{method:'POST',body:JSON.stringify({code,free:3})})}catch(_){}})};
+   const asHost=()=>{if(!mm||mode!=='mm')return;hostOpenRoom(code=>{if(!mm||mode!=='mm')return;mm.code=code;armHost();const ann=()=>{if(!mm||!mm.code||mode!=='mm')return;const free=cfg.slice(1,4).filter(c=>!c.conn).length;if(free>0){try{fetch(RB+'/r/mm/open',{method:'POST',body:JSON.stringify({code,free})})}catch(_){}}};ann();mm.annT=setInterval(ann,4000)})};
    const joinAs=code=>{mm.guest=true;mm.msg='Joining a match…';NET.lobbyNames=null;joinGame(code,uname.trim(),s=>{if(!mm||mode!=='mm')return;if(/could not|full|closed|reload|old/i.test(s)&&!mm.fell){mm.fell=1;asHost();return}mm.msg=/✅|room|connected/i.test(s)?'Found a match — waiting for the table to fill…':s},jcol)};
    find().then(r=>{if(!mm)return;if(r&&r.code)joinAs(r.code);else WT(()=>find().then(r2=>{if(!mm||mode!=='mm')return;r2&&r2.code?joinAs(r2.code):asHost()}),300+Math.random()*900)});
   };
@@ -2256,7 +2291,8 @@ function showSetup(){
    else if(D.more){lobby.autoEnd=(lobby.autoEnd||Date.now())+60000;tickAuto()}
    else if(D.n){n=+D.n;draw()}
    else if(D.back){
-    if(mode==='mm'){mmClose();LEAVING=true;location.reload()}
+    if(rj){try{localStorage.removeItem('tycoon-rejoin')}catch(_){}LEAVING=true;location.reload()}
+    else if(mode==='mm'){mmClose();LEAVING=true;location.reload()}
     else if(NET.code||NET.role==='client'){if(confirm('Close this room and go back to the main menu?')){LEAVING=true;location.reload()}}
     else{mode=(mode==='join'&&qs.get('join'))?'home':'home';draw()}}
    else if(D.join){jn=(m.querySelector('#jn').value||'').trim();jc=m.querySelector('#jc').value.trim().toUpperCase();if(!jn){jmsg='Type your name first.';draw();return}if(jc.length<4){jmsg='Enter the room code from your friend.';draw();return}
@@ -2294,6 +2330,7 @@ function startGame(cfg){
   decks:{chance:shuffle([...CHANCE]),cc:shuffle([...CCHEST])}};
  {const dflt=['You','Ace','Blaze','Coco','Dash','Echo'],used=new Set(G.players.map(q=>q.name.toLowerCase()));G.players.forEach(q=>{if(q.ai&&dflt.includes(q.name)){let nm,g=0;do{nm=genName()}while(used.has(nm.toLowerCase())&&g++<50);used.add(nm.toLowerCase());q.name=nm}})}
  const ow=G.players.find(p=>!p.ai&&!p.remote);if(ow)ow.owner=1;
+ if(R.room&&G.players.length>1)G.cur=Math.floor(Math.random()*G.players.length); /* online match: the first player is picked at random */
  const remotes=G.players.filter(p=>p.remote);
  if(remotes.length){NET.role='host';NET.conns=remotes.map(p=>{p.conn.pid=p.id;return p.conn})}
  buildBoard();refreshPark();setTheme(document.body.dataset.theme);render();
@@ -2359,6 +2396,7 @@ function waitBuy(p,spec){
 }
 document.addEventListener('click',e=>{
  const kb=e.target.closest('.kb');if(kb){e.stopPropagation();askKick(+kb.dataset.kick);return}
+ const mu=e.target.closest('.mu');if(mu){e.stopPropagation();toggleMute(+mu.dataset.mute);return}
  const vb=e.target.closest('#votebar button');if(vb){castVote(vb.classList.contains('vy'));return}
  if(e.target.closest('.tpop')){const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a;if(a==='x'){closePop();return}
   const p=actor()||(myP()&&myP().alive?myP():null);if(p&&POP.i!=null){doCmd(p,a,POP.i);if(NET.role==='client')setTimeout(drawPop,150)}return}
@@ -2367,6 +2405,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#hlbar .hx')){toggleHL(HL.pid);return}
  const ch=e.target.closest('.chip[data-ti]');if(ch){if(!POP.lock)openPop(+ch.dataset.ti);return}
  const lk=e.target.closest('a.trl');if(lk){e.preventDefault();showTrade(+lk.dataset.tr);return}
+ if(HL.pid!=null&&!e.target.closest('.overlay,button,input,textarea,select,a,.tpop,#hlbar')){HL.pid=null;applyHL()}
  if(e.target.closest('.tile')||e.target.closest('.overlay'))return;
  if(POP.i!=null&&!POP.lock)closePop();
 });
@@ -2405,8 +2444,13 @@ function showTrade(n){
 }
 
 /* =============================== CHAT =============================== */
+const MUTED=new Set();
+function applyMutes(){VC.audios.forEach((a,id)=>{a.muted=!VC.spk||MUTED.has(String((VC.nm||{})[id]||'').toLowerCase())})}
+function toggleMute(pid){const q=G&&G.players?G.players[pid]:null;if(!q)return;const k=q.name.toLowerCase();
+ if(MUTED.has(k)){MUTED.delete(k);toast(`🔊 ${q.name} unmuted`)}else{MUTED.add(k);toast(`🔇 ${q.name} muted — you won't see their chat or hear their voice`)}
+ applyMutes();render()}
 function addChat(n,e,c,m,sys){
- const L=$('#chatlog');if(!L)return;const d=el('div',sys?'sys':'',sys?esc(m):`<b style="color:${c}">${e} ${esc(n)}:</b> ${esc(m)}`);L.append(d);
+ const L=$('#chatlog');if(!L)return;if(!sys&&MUTED.has(String(n).toLowerCase()))return;const d=el('div',sys?'sys':'',sys?esc(m):`<b style="color:${c}">${e} ${esc(n)}:</b> ${esc(m)}`);L.append(d);
  while(L.children.length>120)L.firstChild.remove();L.scrollTop=L.scrollHeight;
 }
 function myChat(){
@@ -2687,11 +2731,11 @@ $('#chatf').onsubmit=ev=>{ev.preventDefault();const i=$('#chatin'),m=i.value.tri
  else{const c=myChat();addChat(c.n,c.e,c.c,m);if(NET.role==='host')bcast({t:'chat',n:c.n,e:c.e,c:c.c,m});botReply(m,c.n)}};
 
 /* =============================== VOICE CHAT (PeerJS media, mesh) =============================== */
-const VC={on:false,mic:true,spk:true,stream:null,calls:new Map(),audios:new Map(),ids:new Set()};
+const VC={on:false,mic:true,spk:true,stream:null,calls:new Map(),audios:new Map(),ids:new Set(),nm:{}};
 function voiceBind(peer){peer.on('call',call=>{if(!VC.on||!VC.stream){try{call.close()}catch(_){}return}call.answer(VC.stream);vAttach(call)})}
 function vAttach(call){
  VC.calls.set(call.peer,call);
- call.on('stream',st=>{let a=VC.audios.get(call.peer);if(!a){a=new Audio();a.autoplay=true;VC.audios.set(call.peer,a)}a.srcObject=st;a.muted=!VC.spk;const pr=a.play&&a.play();if(pr&&pr.catch)pr.catch(()=>{});vUI()});
+ call.on('stream',st=>{let a=VC.audios.get(call.peer);if(!a){a=new Audio();a.autoplay=true;VC.audios.set(call.peer,a)}a.srcObject=st;a.muted=!VC.spk||MUTED.has(String(VC.nm[call.peer]||'').toLowerCase());const pr=a.play&&a.play();if(pr&&pr.catch)pr.catch(()=>{});vUI()});
  const gone=()=>{if(VC.calls.get(call.peer)===call)VC.calls.delete(call.peer);const a=VC.audios.get(call.peer);if(a){a.srcObject=null;VC.audios.delete(call.peer)}vUI()};
  call.on('close',gone);call.on('error',gone);
 }
@@ -2701,7 +2745,7 @@ async function voiceToggle(){
  if(!NET.peer||NET.role==='local')return toast('Voice chat works in online games');
  try{VC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){return toast('Microphone blocked — allow mic access to use voice')}
  VC.on=true;VC.mic=true;VC.spk=true;const id=NET.peer.id;
- if(NET.role==='host'){const first=!VC.ids.size;VC.ids.add(id);bcast({t:'vnew',id,n:myChat().n,first})}else if(NET.conn&&NET.conn.open)NET.conn.send({t:'vjoin',id});
+ if(NET.role==='host'){const first=!VC.ids.size;VC.ids.add(id);VC.nm[id]=myChat().n;bcast({t:'vnew',id,n:myChat().n,first})}else if(NET.conn&&NET.conn.open)NET.conn.send({t:'vjoin',id});
  if(!VC.ids.size||(VC.ids.size===1&&VC.ids.has(id)))toast('📞 Calling the room…');
  vUI();
 }
@@ -2729,7 +2773,7 @@ function vUI(){
 }
 $('#vcBtn').onclick=voiceToggle;
 $('#micBtn').onclick=()=>{VC.mic=!VC.mic;if(VC.stream)VC.stream.getAudioTracks().forEach(t=>t.enabled=VC.mic);vUI()};
-$('#spkBtn').onclick=()=>{VC.spk=!VC.spk;VC.audios.forEach(a=>a.muted=!VC.spk);vUI()};
+$('#spkBtn').onclick=()=>{VC.spk=!VC.spk;applyMutes();vUI()};
 $('#histBtn').onclick=()=>{const h=$('#hist');h.hidden=!h.hidden;$('#histBtn').classList.toggle('on',!h.hidden)};
 
 
@@ -2894,6 +2938,7 @@ else{
   let rj=null;try{rj=JSON.parse(localStorage.getItem('tycoon-rejoin')||'null')}catch(_){}
   const go=()=>showSetup().then(cfg=>{if(cfg)startGame(cfg)});
   if(rj&&rj.tok&&rj.code&&Date.now()-rj.t<3*3600*1000&&q.get('join')&&q.get('join').toUpperCase()===String(rj.code).toUpperCase()){window.REJOIN=rj;go()}
+  else if(rj&&rj.tok&&rj.code&&Date.now()-rj.t<15*60*1000&&!q.get('join')){window.REJOIN=rj;go()} /* recently in a game: reconnect straight away */
   else if(rj&&rj.tok&&rj.code&&Date.now()-rj.t<3*3600*1000&&!q.get('join')){
    modal({title:'🔌 Game in progress',body:`<p>You were in room <b>${esc(rj.code)}</b> as <b>${esc(rj.name||'Guest')}</b>. Your seat is being held for you.</p>`,buttons:[{label:'Forget it',value:'no',cls:'sec'},{label:'↩️ Rejoin my game',value:'yes'}]}).then(v=>{if(v==='yes')window.REJOIN=rj;else try{localStorage.removeItem('tycoon-rejoin')}catch(_){}go()})
   }else go();
@@ -2910,6 +2955,8 @@ setInterval(()=>{let e=document.getElementById('roomPill');
  const h=`🔑 Room <b>${esc(NET.code)}</b> 📋`;if(e._h!==h){e._h=h;e.innerHTML=h}e.style.display='flex';document.body.classList.add('has-room')},1000);
 /* heartbeat: a guest that goes silent for 40 s is treated as disconnected (closing a tab doesn't always tell the host) */
 WT.every(()=>{if(NET.role==='client'&&NET.conn&&NET.conn.open)try{NET.conn.send({t:'hb'})}catch(_){}},5000);
+/* keep the rejoin ticket fresh while I am in a game, so a reload reconnects me straight away */
+WT.every(()=>{if(NET.role==='client'&&NET.tok&&NET.code&&G&&G.players&&!G.over&&!NET.kicked)try{localStorage.setItem('tycoon-rejoin',JSON.stringify({code:NET.code,tok:NET.tok,name:NET.myname,color:NET.mycolor,t:Date.now()}))}catch(_){}},20000);
 WT.every(()=>{if(NET.role!=='host'||!G||!G.players||G.over)return;
  G.players.forEach(p=>{const c=p.conn;if(p.remote&&c&&c._seen&&Date.now()-c._seen>40000){try{c.close()}catch(_){}dropConn(c)}})},5000);
 /* self-heal: if it is my turn but nothing is asking me anything for ~6 s, ask the host to resend the prompt and the board state */
@@ -2921,15 +2968,20 @@ setInterval(()=>{if(NET.role!=='host'||!G||!G.players||G.over||alive().length!==
  G.players.forEach(p=>{if(p.alive&&!p.quit&&p.tok&&p.away&&!p.conn&&p.awaySince&&Date.now()-p.awaySince>90000){log(`🏳️ ${pn(p)} did not come back — they forfeit`,'#c0392b');p.quit=true;settleQuits()}})},5000);
 /* turn timer pill + "I'm back" bar */
 const TM={end:0,pid:null};
+function tmrPlus(e,show,label){let b=document.getElementById('tmrPlus');
+ if(!b){b=document.createElement('button');b.id='tmrPlus';b.textContent='+1 min';b.title='Give them one more minute';b.onclick=()=>{if(NET.role==='client'){try{NET.conn.send({t:'grant'})}catch(_){}}else{const m=myP();if(m)grantTime(m.id)}};e.after(b)}
+ b.textContent=label||'+1 min';const me=myP();b.style.display=(show&&me&&me.alive&&!me.quit&&G&&G.players&&G.players.filter(x=>!x.ai&&x.alive).length>1)?'':'none'}
 setInterval(()=>{let e=document.getElementById('tmr');
  let end=0,pid=null;if(G){if(NET.role==='client'){end=TM.end;pid=TM.pid}else if(G.deadline){end=G.deadline;pid=G.dlp}}
  if(!e){const st=document.getElementById('status');if(!st||!st.parentElement)return;e=document.createElement('div');e.id='tmr';st.parentElement.insertBefore(e,st.nextSibling)}
- if(!end||end<Date.now()){e.style.display='none';return}
+ if(!end||end<Date.now()){e.style.display='none';const aw=G&&G.players?G.players.find(x=>x.alive&&!x.quit&&x.away&&!x.ai&&!x.owner&&(NET.role!=='client'||x.id!==NET.me)):null;tmrPlus(e,!!aw,aw?'+1 min for '+aw.name+' to reconnect':'');return}
  const sec=Math.ceil((end-Date.now())/1000),q=G.players[pid],mine=q&&((NET.role==='client'&&q.id===NET.me)||(NET.role!=='client'&&!q.ai&&!q.remote));
- e.style.display='';e.className=sec<=10?'low':'';e.textContent=`⏱ ${mine?'Your time':(q?q.name:'')}: ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`},250);
+ e.style.display='';e.className=sec<=10?'low':'';e.textContent=`⏱ ${mine?'Your time':(q?q.name:'')}: ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;tmrPlus(e,!mine&&!!q)},250);
 document.addEventListener('pointerdown',()=>{if(G&&G.players&&NET.role==='host'){const q=G.players.find(x=>!x.ai&&!x.remote&&x.away&&x.owner);if(q){q.away=false;q.strikes=0;log(`👋 ${pn(q)} is back`,'#27ae60')}}});
 document.addEventListener('pointerdown',e=>{if(NET.away&&e.target.closest&&e.target.closest('#awaybar')){NET.away=false;const b=document.getElementById('awaybar');if(b)b.remove();if(NET.conn&&NET.conn.open)NET.conn.send({t:'back'})}});
 /* phone: an always-visible action bar mirrors the Roll / Buy / Auction buttons that sit in the board centre */
+(function(){const mt=document.createElement('button');mt.id='mobTrade';mt.className='btn sm';mt.onclick=()=>{const o=document.getElementById('tradeBtn');if(o&&!o.disabled)o.click()};document.body.append(mt);
+ setInterval(()=>{const o=document.getElementById('tradeBtn'),show=innerWidth<=700&&!!G&&!!G.players&&!!o&&!o.disabled&&!document.querySelector('#modals .overlay');mt.style.display=show?'block':'none';if(show&&mt.textContent!==o.textContent)mt.textContent=o.textContent},400)})();
 (function(){const bar=document.createElement('div');bar.id='mobBar';document.body.append(bar);
  const ids=['mainBtn','buyBtn','aucBtn'];
  const m=ids.map(id=>{const b=document.createElement('button');b.onclick=()=>{const o=document.getElementById(id);if(o&&!o.disabled)o.click()};bar.append(b);return b});
