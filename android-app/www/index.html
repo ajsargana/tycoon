@@ -714,6 +714,7 @@ const sleep=ms=>new Promise(r=>WT(r,ms*SP));
    (no WebRTC — which often cannot connect two devices on the same Wi-Fi). Same API as PeerJS, so the rest of the game is unchanged. ===== */
 let RELAY=false;
 const RB=((window.TYCOON_NET&&window.TYCOON_NET.relay)||'').replace(/\/$/,'');
+const shareBase=()=>{if(RB&&location.origin!==RB)return RB+'/';return location.protocol.startsWith('http')?location.origin+location.pathname:null};
 if(RB){RELAY=true;/* remote relay (mobile app): assume up, confirm without blocking the page */fetch(RB+'/r/ping?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{if(t!=='tycoon-relay')RELAY=false}).catch(()=>{RELAY=false})}else try{if(location.protocol.startsWith('http')){const x=new XMLHttpRequest();x.open('GET',RB+'/r/ping?'+Date.now(),false);x.send();if(x.status===200&&x.responseText==='tycoon-relay'){RELAY=true;console.log('Tycoon: LAN relay mode')}}}catch(_){}
 const RealPeer=window.Peer;
 function Emit(o){const ev={};o.on=(k,f)=>{(ev[k]=ev[k]||[]).push(f);return o};o.off=()=>o;o._fire=(k,...a)=>(ev[k]||[]).slice().forEach(f=>{try{f(...a)}catch(e){console.error(e)}});return o}
@@ -2046,7 +2047,7 @@ function showSetup(){
    if(mode==='mm'){if(mm&&!mm.guest){const real=cfg.filter((c,i)=>i>0&&c.joined).length;if(real>mm.real){mm.real=real;mm.end=Math.min(mm.max,Math.max(mm.end,Date.now()+3500));if(real>=3)mm.end=Date.now()}}return}
    upd();if(NET.code&&cfg.some(c=>c.conn)&&!autoT){lobby.autoEnd=Date.now()+90000;autoT=setInterval(tickAuto,1000);tickAuto()}else if(autoT&&!cfg.some(c=>c.conn)){clearInterval(autoT);autoT=null;const e=m.querySelector('.autos');if(e)e.textContent=''}};
   lobby={cfg,get n(){return n},update:upd1};
-  const link=()=>location.protocol.startsWith('http')?`${location.origin}${location.pathname}?join=${NET.code}`:`Room code: ${NET.code}`;
+  const link=()=>shareBase()?`${shareBase()}?join=${NET.code}`:`Room code: ${NET.code}`;
   const bg=`<div class="lp-bg"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>${['🎩','🚗','🏠','💰','🎲','🏨','🚢','🐕','🔑','👑'].map((e,i)=>`<b class="ft" style="--x:${(i*11+5)%92}%;--d:${15+i*2.1}s;--s:${1.3+(i%3)*.55}em;--dl:${-i*3.2}s">${e}</b>`).join('')}</div>`;
   const nameBox=()=>`<div class="lp-card lp-id"><div class="lp-av" style="--pc:${jcol}">${EYES}</div><input id="hn" class="lp-in" placeholder="Your name" maxlength="14" value="${esc(uname)}" autocomplete="off" spellcheck="false"><div class="lp-cols">${PAL.slice(0,8).map(k=>`<button class="pc ${k===jcol?'on':''}" data-jc="${k}" style="background:${k}" aria-label="Colour"></button>`).join('')}</div></div>`;
   const worldCards=()=>`<div class="lp-ww"><button class="lp-ar l" data-sc="-1" aria-label="Previous worlds">‹</button><button class="lp-ar r" data-sc="1" aria-label="More worlds">›</button><div class="wcards lp-worlds">${WORLDS.map(w=>`<button class="wcard ${W.id===w.id?'act':''}" data-w="${w.id}"><div class="wart" style="background:linear-gradient(135deg,${w.a[0]},${w.a[1]})">${window.ART&&ART.SCENE[w.id]?`<div class="scene">${ART.SCENE[w.id]}</div>`:''}<span>${w.coll}</span></div><b>${w.name}</b><small>${w.desc}</small></button>`).join('')}</div></div>`;
@@ -2795,7 +2796,7 @@ else{
 setInterval(()=>{let e=document.getElementById('roomPill');
  if(!NET.code||NET.role==='local'||!G||!G.players){if(e)e.style.display='none';return}
  if(!e){e=document.createElement('div');e.id='roomPill';e.title='Tap to copy the invite link';document.body.append(e);
-  e.onclick=()=>{const l=location.protocol.startsWith('http')?`${location.origin}${location.pathname}?join=${NET.code}`:NET.code;
+  e.onclick=()=>{const l=shareBase()?`${shareBase()}?join=${NET.code}`:NET.code;
    try{navigator.clipboard.writeText(l).then(()=>toast('📋 Invite link copied'),()=>prompt('Copy this invite link:',l))}catch(_){prompt('Copy this invite link:',l)}}}
  const h=`🔑 Room <b>${esc(NET.code)}</b> 📋`;if(e._h!==h){e._h=h;e.innerHTML=h}e.style.display='flex'},1000);
 /* heartbeat: a guest that goes silent for 40 s is treated as disconnected (closing a tab doesn't always tell the host) */

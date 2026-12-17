@@ -7,3 +7,4 @@ keystore.properties
 local.properties
 release/
 .idea/
+.kotlin/
