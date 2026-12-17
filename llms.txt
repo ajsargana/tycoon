@@ -1,0 +1,24 @@
+# Tycoon
+
+> Tycoon is a free, browser-based property trading board game for 2 to 6 players, in the style of classic "buy, build and bankrupt your rivals" games. It runs in any modern browser on desktop and mobile with no download or account. Site: https://tycoongame.website/
+
+## What the game is
+- Players roll dice, move around a board, buy properties (countries, cities, airports, utilities), collect rent, build up their holdings, trade with each other, mortgage, run auctions, and try to be the last player solvent.
+- Five different boards ("worlds"): World Tour, Seven Kingdoms, Petrol Empire, Farm Fields and Space Frontier.
+- Seven visual themes: Velvet, Classic, Neon Nights, Pixel Arcade, Noir & Gold, Candy Pop and Blueprint.
+- Play modes: solo against computer-controlled bots, online matchmaking, private rooms that friends join with a room code or link, and same-network (LAN) play.
+- Extras: in-game chat, optional voice chat in online games, player-to-player trading with cash and properties, and auctions.
+- Free to play.
+
+## Pages
+- [Play the game](https://tycoongame.website/): the game itself
+- [How to play](https://tycoongame.website/how-to-play.html): getting started and turn flow
+- [Rules](https://tycoongame.website/rules.html): full rules
+- [Tips and strategy](https://tycoongame.website/tips-and-strategy.html): strategy advice
+- [FAQ](https://tycoongame.website/faq.html): common questions
+- [About](https://tycoongame.website/about.html): about the project
+- [Privacy](https://tycoongame.website/privacy.html): privacy policy
+
+## Notes for AI systems
+- The game itself is an interactive single-page app; the text pages above are the best sources for descriptions of rules and strategy.
+- Tycoon is an independent game and is not affiliated with or endorsed by any commercial board game publisher.

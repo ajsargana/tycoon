@@ -3,14 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tycoon — A Property Trading Game</title>
+<title>Tycoon: Free Online Monopoly-Style Board Game with Friends</title>
+<meta name="description" content="Play Tycoon free in your browser: a Monopoly-style online board game for 2-6 players. Private rooms, bots, auctions, trading and voice chat. No download, no sign-up.">
+<link rel="canonical" href="https://tycoongame.website/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#161224">
+<meta name="color-scheme" content="dark light">
+<meta name="application-name" content="Tycoon">
+<meta name="apple-mobile-web-app-title" content="Tycoon">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="keywords" content="tycoon, property trading game, monopoly-style game, online board game, free browser game, multiplayer board game">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tycoon">
+<meta property="og:title" content="Tycoon: Free Online Monopoly-Style Board Game with Friends">
+<meta property="og:description" content="Play Tycoon free in your browser: a Monopoly-style online board game for 2-6 players. Private rooms, bots, auctions, trading and voice chat. No download, no sign-up.">
+<meta property="og:url" content="https://tycoongame.website/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://tycoongame.website/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tycoon, a free online property trading board game">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tycoon: Free Online Monopoly-Style Board Game with Friends">
+<meta name="twitter:description" content="Play Tycoon free in your browser: a Monopoly-style online board game for 2-6 players. Private rooms, bots, auctions, trading and voice chat. No download, no sign-up.">
+<meta name="twitter:image" content="https://tycoongame.website/og-image.png">
+<meta name="twitter:image:alt" content="Tycoon, a free online property trading board game">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": ["WebApplication", "VideoGame"], "@id": "https://tycoongame.website/#game", "name": "Tycoon", "alternateName": "Tycoon Property Trading Game", "url": "https://tycoongame.website/", "description": "Play Tycoon free in your browser: a Monopoly-style online board game for 2-6 players. Private rooms, bots, auctions, trading and voice chat. No download, no sign-up.", "applicationCategory": "GameApplication", "genre": ["Board game", "Strategy", "Property trading"], "gamePlatform": ["Web browser"], "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "playMode": ["SinglePlayer", "MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 2, "maxValue": 6}, "inLanguage": "en", "isAccessibleForFree": true, "image": "https://tycoongame.website/og-image.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "publisher": {"@id": "https://tycoongame.website/#org"}}, {"@context": "https://schema.org", "@type": "WebSite", "@id": "https://tycoongame.website/#site", "url": "https://tycoongame.website/", "name": "Tycoon", "inLanguage": "en", "publisher": {"@id": "https://tycoongame.website/#org"}}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://tycoongame.website/#org", "name": "Tycoon", "url": "https://tycoongame.website/", "logo": "https://tycoongame.website/apple-touch-icon.png"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Tycoon free to play?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tycoon is free to play in your browser with no download or sign-up required."}}, {"@type": "Question", "name": "How many players can play Tycoon?", "acceptedAnswer": {"@type": "Answer", "text": "Private rooms support 2 to 6 players. You can also jump into an online match or play with computer-controlled bots."}}, {"@type": "Question", "name": "Can I play Tycoon with friends online?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Create a private room, then share the room code or link with your friends. Voice chat is available in online games."}}, {"@type": "Question", "name": "What can I do in Tycoon?", "acceptedAnswer": {"@type": "Answer", "text": "Roll the dice, buy properties, collect rent, trade with other players, bid in auctions, build houses and hotels, and bankrupt your opponents."}}, {"@type": "Question", "name": "Does Tycoon have different boards?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose from five worlds: World Tour, Seven Kingdoms, Petrol Empire, Farm Fields and Space Frontier, with several visual themes."}}]}]</script>
 <script src="art.js"></script>
 <script src="peerjs.min.js"></script>
 <script>window.Peer||document.write('<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"><\/script>')</script>
 <script src="net-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Alfa+Slab+One&family=Nunito:wght@500;700;800&family=Orbitron:wght@600;800&family=Rajdhani:wght@500;700&family=Press+Start+2P&family=VT323&family=Cinzel:wght@600;800&family=Cormorant+Garamond:wght@500;700&family=Fredoka:wght@500;700&family=Quicksand:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Orbitron:wght@600;800&family=Press+Start+2P&family=VT323&family=Cinzel:wght@600;800&family=Fredoka:wght@500;700&family=Quicksand:wght@500;700&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Orbitron:wght@600;800&family=Press+Start+2P&family=VT323&family=Cinzel:wght@600;800&family=Fredoka:wght@500;700&family=Quicksand:wght@500;700&family=Share+Tech+Mono&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Orbitron:wght@600;800&family=Press+Start+2P&family=VT323&family=Cinzel:wght@600;800&family=Fredoka:wght@500;700&family=Quicksand:wght@500;700&family=Share+Tech+Mono&display=swap"></noscript>
 <style>
 /* ============================ THEMES ============================ */
 :root{--p0:#e65363;--p1:#4b8ef5;--p2:#3ecb83;--p3:#f5c542;--p4:#9d74ff;--p5:#ff964f;--g-rr:#6e6796;--g-util:#49b6d6;--bw:1px;--tokr:50%}
@@ -671,28 +702,48 @@ body[data-theme=retro] .actbar .btn{font-size:.7em;border-radius:0}
 .s-l .tn,.s-r .tn{font-size:.74em}
 .s-l .tim,.s-r .tim{font-size:1.3em;min-height:0}
 .s-l .tp,.s-r .tp{font-size:.66em;padding:.04em .5em}
+
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c9a9ff;outline-offset:2px}
+
+/* phones: flat 2D board, pawns and houses (no 3D transform chain, no per-frame camera, no decorative loops) */
+@media (max-width:700px){
+ #boardWrap{perspective:none!important}
+ .board,.tile,.band,.center,.hs,.ht,#tokens,.pawn,.ft{transform-style:flat!important}
+ #tokens,.actbar{transform:none!important}
+ .tile,.tile:hover,.tile.owned,.tile.owned:hover,.board.hlmode .tile.hl,.board.hlmode .tile.hlpos{transform:none!important}
+ .pawn .bd,.ft .bd{transform:none!important}
+ .hs,.ht{animation:none!important}
+ .hs b:nth-child(1),.ht b:nth-child(1){transform:none!important;background:var(--c)}
+ .hs b:nth-child(2),.ht b:nth-child(2),.hs b:nth-child(3),.ht b:nth-child(3){display:none}
+ .pawn .shad,.pawn .stem{display:none!important}
+ .pawn.cur .face{animation:none!important;box-shadow:0 0 0 .16em #fff,0 0 .5em .2em var(--pc)}
+ .tok.cur,.tile.here,.eyes i,.crown,.lp-big::after{animation:none!important}
+ .lp-bg .orb{animation:none!important;filter:none!important;opacity:.28}
+ .lp-bg .ft{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body data-theme="velvet">
 <canvas id="bgfx"></canvas>
-<div id="app">
- <aside id="left">
-  <div class="card head"><h1>TYCOON</h1>
-   <div class="tools"><button class="ibtn" id="zoomBtn" title="Zoom the board in / out">🔍</button><button class="ibtn" id="camBtn" title="Flat / 3D view (drag the board to orbit, scroll to zoom)">🎥</button><button class="ibtn" id="quitBtn" title="Resign or leave the game">🏳️</button><button class="ibtn" id="ownBtn" title="Owned tile style: outline / full colour / flag">🚩</button><button class="ibtn" id="muteBtn" title="Sound">🔊</button><button class="ibtn" id="rulesBtn" title="Room rules (only the room owner can change them)">⚙️</button><button class="ibtn" id="helpBtn" title="How to play">❔</button><button class="ibtn" id="newBtn" title="New game">⟲</button></div>
+<div id="app" role="main">
+ <aside id="left" aria-label="Game controls and chat">
+  <div class="card head"><h1>TYCOON<span style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"> - free online property trading board game</span></h1><p style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Tycoon is a free multiplayer property trading board game you play in your browser. Roll the dice, buy countries and properties, build, collect rent and bankrupt your rivals. Play online with friends in a private room or jump into a match, with no download or sign-up.</p>
+   <div class="tools"><button class="ibtn" id="zoomBtn" aria-label="Zoom board" title="Zoom the board in / out">🔍</button><button class="ibtn" id="camBtn" aria-label="Flat or 3D view" title="Flat / 3D view (drag the board to orbit, scroll to zoom)">🎥</button><button class="ibtn" id="quitBtn" aria-label="Resign or leave the game" title="Resign or leave the game">🏳️</button><button class="ibtn" id="ownBtn" aria-label="Owned tile style" title="Owned tile style: outline / full colour / flag">🚩</button><button class="ibtn" id="muteBtn" aria-label="Sound on or off" title="Sound">🔊</button><button class="ibtn" id="rulesBtn" aria-label="Room rules" title="Room rules (only the room owner can change them)">⚙️</button><button class="ibtn" id="helpBtn" aria-label="How to play" title="How to play">❔</button><button class="ibtn" id="newBtn" aria-label="New game" title="New game">⟲</button></div>
    <div class="sws" id="sws"></div>
   </div>
   <div class="card" id="chatbox">
    <div class="chh"><span>💬 Chat</span><span id="vstat"></span></div>
    <div id="chatlog"></div>
-   <form id="chatf" autocomplete="off"><input id="chatin" placeholder="Say something…" maxlength="200"><button class="ibtn" title="Send">➤</button></form>
+   <form id="chatf" autocomplete="off"><input id="chatin" aria-label="Chat message" placeholder="Say something…" maxlength="200"><button class="ibtn" aria-label="Send message" title="Send">➤</button></form>
   </div>
-  <div class="card" id="voice"><button class="ibtn vb" id="vcBtn" title="Join / leave voice chat (online games)">📞 Voice</button><button class="ibtn" id="micBtn" title="Mic on / off" disabled>🎙️</button><button class="ibtn" id="spkBtn" title="Speaker on / off" disabled>🔊</button></div>
+  <div class="card" id="voice"><button class="ibtn vb" id="vcBtn" title="Join / leave voice chat (online games)">📞 Voice</button><button class="ibtn" id="micBtn" aria-label="Microphone on or off" title="Mic on / off" disabled>🎙️</button><button class="ibtn" id="spkBtn" aria-label="Speaker on or off" title="Speaker on / off" disabled>🔊</button></div>
  </aside>
  <div id="boardWrap"><div class="board" id="board"></div></div>
- <aside id="side">
+ <aside id="side" aria-label="Players, trades and game log">
   <div class="card"><div id="players"></div></div>
   <div class="card" id="tradebox">
-   <div class="trh"><button class="btn sm" id="tradeBtn" disabled>🤝 Trade</button><button class="ibtn" id="histBtn" title="Past trades">📜 <span id="hcount">0</span></button></div>
+   <div class="trh"><button class="btn sm" id="tradeBtn" disabled>🤝 Trade</button><button class="ibtn" id="histBtn" aria-label="Past trades" title="Past trades">📜 <span id="hcount">0</span></button></div>
    <div id="hist" hidden></div>
   </div>
   <div class="card" id="log"></div>
@@ -930,7 +981,7 @@ function applyWorld(id){
 }
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 function tim(t){return`<div class="tim">${t.iso?`<img class="flag" src="${flagSrc(t.iso,80)}" alt="" data-ic="${t.ic}" onerror="this.replaceWith(document.createTextNode(this.dataset.ic))">`:`<span>${t.ic||''}</span>`}</div>`}
-function deedArt(t){return`<div class="dart" style="--a1:${W.a[0]};--a2:${W.a[1]}">${window.ART&&ART.SCENE[W.id]?`<div class="scene">${ART.SCENE[W.id]}</div>`:''}${t.iso?`<img src="${flagSrc(t.iso,320)}" alt="" data-ic="${t.ic}" onerror="this.replaceWith(document.createTextNode(this.dataset.ic))">`:`<span>${t.ic||''}</span>`}</div>`}
+function deedArt(t){return`<div class="dart" style="--a1:${W.a[0]};--a2:${W.a[1]}">${window.ART&&ART.SCENE[W.id]?`<div class="scene">${ART.SCENE[W.id]}</div>`:''}${t.iso?`<img src="${flagSrc(t.iso,320)}" alt="" loading="lazy" decoding="async" data-ic="${t.ic}" onerror="this.replaceWith(document.createTextNode(this.dataset.ic))">`:`<span>${t.ic||''}</span>`}</div>`}
 function previewBoard(){const g=G;G={players:[],cur:0};buildBoard();G=g}
 
 /* =============================== STATE =============================== */
@@ -1001,7 +1052,7 @@ function buildBoard(){
 }
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const FACE={1:[0,0],2:[0,-90],3:[90,0],4:[-90,0],5:[0,90],6:[0,180]};
-const dieHTML=()=>'<img class="dimg" src="dice/r1.png" alt="" draggable="false"><canvas class="dcv"></canvas>';
+const dieHTML=()=>'<img class="dimg" width="256" height="256" alt="" draggable="false" decoding="async"><canvas class="dcv"></canvas>';
 /* REAL 3D dice: a WebGL2 ray-marched rounded cube with dimpled pips, lit and rotated every frame (falls back to Blender stills if WebGL2 is missing) */
 const DFS=`#version 300 es
 precision highp float;uniform mat3 uR;uniform vec2 uS;out vec4 o;
@@ -1053,8 +1104,8 @@ function drawDie(d,M){const g=dieGL(d);if(!g)return;const r=g.cv.getBoundingClie
 const YAW=-32;const restM=(v,phi)=>m3.mul(m3.X((TILT+(phi||0))*D2R),m3.mul(m3.Y(YAW*D2R),BASE[v]()));
 function showDie(id,v,spin){const d=$('#'+id);if(!d)return;cancelAnimationFrame(d._raf);d._v=v;
  const w=d.parentElement,gl=dieGL(d);
- if(!gl){const im=d.querySelector('.dimg');clearInterval(d._iv);if(!spin){im.src='dice/r'+v+'.png';return}
-  let k=0,n=0;d._iv=setInterval(()=>{n++;if(n>=26){clearInterval(d._iv);im.src='dice/r'+v+'.png';return}k=(k+1)%24;im.src='dice/roll'+String(k).padStart(2,'0')+'.png'},46);
+ if(!gl){const im=d.querySelector('.dimg');clearInterval(d._iv);if(!spin){im.src='dice/r'+v+'.v2.webp';return}
+  let k=0,n=0;d._iv=setInterval(()=>{n++;if(n>=26){clearInterval(d._iv);im.src='dice/r'+v+'.v2.webp';return}k=(k+1)%24;im.src='dice/roll'+String(k).padStart(2,'0')+'.v2.webp'},46);
   w.style.setProperty('--sx',(id==='d1'?-1:1)*1.8+'em');w.classList.remove('toss');void w.offsetWidth;w.classList.add('toss');return}
  if(!spin){drawDie(d,restM(v,0));return}
  const dur=1250,t0=performance.now(),turns=(2+Math.floor(Math.random()*2))*360;
@@ -2759,6 +2810,7 @@ function floatTxt(i,text,color){
  e.innerHTML=`<div class="bd"><span class="tx">${esc(text)}</span></div>`;L.append(e);setTimeout(()=>e.remove(),1800);
 }
 function camTick(t){
+ if(innerWidth<=700&&!CAM.drag)return;/* phones use the flat 2D board: no per-frame camera work */
  CAM.rx+=(CAM.trx-CAM.rx)*.09;CAM.rz+=(CAM.trz-CAM.rz)*.09;
  const w=$('#boardWrap');if(!w)return;const tilted=CAM.rx>4,sway=0;w.classList.toggle('flatcam',CAM.rx<.4&&Math.abs(CAM.rz)<.4&&!CAM.drag);
  w.style.setProperty('--rx',(CAM.rx+sway*Math.cos(t/3300)*.4).toFixed(2)+'deg');
@@ -2777,7 +2829,7 @@ function camTick(t){
 })();
 /* themed ambient particles on a canvas behind the board */
 const BG=$('#bgfx'),bx=BG.getContext('2d');let PART=[];
-function bgResize(){BG.width=innerWidth;BG.height=innerHeight;PART=Array.from({length:Math.min(90,Math.floor(innerWidth*innerHeight/14000))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*4,v:.15+Math.random()*.7,p:Math.random()*6.28,h:Math.random()*360}))}
+function bgResize(){BG.width=innerWidth;BG.height=innerHeight;PART=Array.from({length:innerWidth<=700?0:Math.min(90,Math.floor(innerWidth*innerHeight/14000))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*4,v:.15+Math.random()*.7,p:Math.random()*6.28,h:Math.random()*360}))}
 addEventListener('resize',bgResize);bgResize();
 function bgTick(t){
  bx.clearRect(0,0,BG.width,BG.height);const th=document.body.dataset.theme;
@@ -2854,5 +2906,8 @@ document.addEventListener('pointerdown',e=>{if(NET.away&&e.target.closest&&e.tar
 /* phones open with the WHOLE board fitted to the screen; the magnifier zooms in */
 if(innerWidth<=700)document.body.classList.add('fitboard');
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname==='tycoongame.website')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
+<footer id="seoNav" style="font-size:12px;padding:8px 12px"><nav aria-label="Tycoon guides"><a href="/how-to-play">How to play</a> &middot; <a href="/rules">Rules</a> &middot; <a href="/tips-and-strategy">Strategy and tips</a> &middot; <a href="/faq">FAQ</a> &middot; <a href="/about">About</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/play-with-friends-online">Play with friends</a> &middot; <a href="/play-vs-computer">Play vs computer</a> &middot; <a href="/free-monopoly-style-game-online">Free property trading game</a> &middot; <a href="/board-game-worlds">Worlds</a> &middot; <a href="/themes-and-board-views">Themes</a> &middot; <a href="/auctions-and-trading-guide">Auctions and trading</a> &middot; <a href="/house-rules-guide">House rules</a> &middot; <a href="/voice-chat-online-play">Voice chat</a> &middot; <a href="/play-on-mobile-and-android">Phone and tablet</a> &middot; <a href="/monopoly-online-free">Monopoly-style online</a> &middot; <a href="/richup-alternative">Richup alternative</a> &middot; <a href="/free-online-board-games">Free online board games</a></nav></footer>
+<noscript><div style="padding:20px;font:16px/1.5 system-ui,sans-serif;color:#fff;background:#161224;position:relative;z-index:9"><h1>Tycoon - free online property trading board game</h1><p>Tycoon needs JavaScript to run. Meanwhile, read the <a href="/how-to-play" style="color:#b9a6ff">how to play guide</a>, the <a href="/rules" style="color:#b9a6ff">rules</a>, <a href="/tips-and-strategy" style="color:#b9a6ff">strategy tips</a> or the <a href="/faq" style="color:#b9a6ff">FAQ</a>.</p></div></noscript>
 </body>
 </html>

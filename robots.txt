@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /server/
+Disallow: /r/
+
+Sitemap: https://tycoongame.website/sitemap.xml
