@@ -737,7 +737,7 @@ function RelayPeer(id){
    else if(m.k==='taken'){try{es.close()}catch(_){}me._fire('error',{type:'unavailable-id'})}
    else if(m.k==='open'){const c=mkConn(m.from,m.cid);conns.set(m.cid,c);post({to:m.from,cid:m.cid,k:'ack'});me._fire('connection',c);setTimeout(()=>c._open(),0)}
    else if(m.k==='ack'){const c=conns.get(m.cid);if(c)c._open()}
-   else if(m.k==='msg'){const c=conns.get(m.cid);if(c)c._fire('data',m.data)}
+   else if(m.k==='msg'){if(String(m.cid).startsWith('v|')){me._vsig&&me._vsig(m);return}const c=conns.get(m.cid);if(c)c._fire('data',m.data)}
    else if(m.k==='close'){const c=conns.get(m.cid);if(c){conns.delete(m.cid);c._gone()}}};
   es.onerror=()=>{if(me.destroyed)return;try{es.close()}catch(_){}es=null;if(!me.disconnected){me.disconnected=true;me._fire('disconnected',me.id)}}};
  const mkConn=(remote,cid)=>{const c=Emit({});c.peer=remote;c.open=false;c.metadata=null;
@@ -749,8 +749,30 @@ function RelayPeer(id){
   return c};
  me.connect=remote=>{const cid='c'+Math.random().toString(36).slice(2,10);const c=mkConn(remote,cid);conns.set(cid,c);const go=()=>post({to:remote,cid,k:'open'});if(opened)go();else me.on('open',go);return c};
  me.reconnect=()=>{if(!me.destroyed)open()};
- me.destroy=()=>{if(me.destroyed)return;me.destroyed=true;conns.forEach(c=>{try{c.close()}catch(_){}});try{es&&es.close()}catch(_){}};
- me.call=()=>{throw new Error('no voice in LAN relay mode')};
+ me.destroy=()=>{if(me.destroyed)return;me.destroyed=true;try{calls.forEach(c=>c._end(false))}catch(_){}conns.forEach(c=>{try{c.close()}catch(_){}});try{es&&es.close()}catch(_){}};
+ /* voice over the relay: real WebRTC audio, signalled through the same relay (cid 'v|id'), so it works without the PeerJS broker */
+ const calls=new Map();
+ const ICE=()=>({iceServers:(window.TYCOON_NET&&window.TYCOON_NET.ice)||[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]});
+ const dsc=d=>({type:d.type,sdp:d.sdp});
+ const mkCall=(remote,id)=>{const c=Emit({});c.peer=remote;c.open=false;c._rd=false;c._pend=[];
+  const pc=new RTCPeerConnection(ICE());c._pc=pc;
+  const sig=d=>post({to:remote,cid:'v|'+id,k:'msg',data:Object.assign({f:me.id},d)});c._sig=sig;
+  pc.onicecandidate=e=>{if(e.candidate)sig({s:'ice',c:e.candidate.toJSON?e.candidate.toJSON():e.candidate})};
+  pc.ontrack=e=>{if(c._got)return;c._got=true;c.open=true;c._fire('stream',(e.streams&&e.streams[0])||new MediaStream([e.track]))};
+  pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed'||pc.connectionState==='closed')c._end(true)};
+  c._end=tell=>{if(c._closed)return;c._closed=true;c.open=false;calls.delete(id);if(tell)sig({s:'bye'});try{pc.close()}catch(_){}c._fire('close')};
+  c.close=()=>c._end(true);
+  c._rdesc=async d=>{await pc.setRemoteDescription(d);c._rd=true;c._pend.splice(0).forEach(x=>pc.addIceCandidate(x).catch(()=>{}))};
+  c._ice=x=>{if(c._rd)pc.addIceCandidate(x).catch(()=>{});else c._pend.push(x)};
+  c.answer=async s=>{try{if(s)s.getTracks().forEach(t=>pc.addTrack(t,s));await c._rdesc(c._offer);const a=await pc.createAnswer();await pc.setLocalDescription(a);sig({s:'answer',d:dsc(pc.localDescription)})}catch(e){c._fire('error',e);c._end(true)}};
+  calls.set(id,c);return c};
+ const vsig=m=>{const id=String(m.cid).slice(2),d=m.data||{};let c=calls.get(id);
+  if(d.s==='offer'&&!c){c=mkCall(d.f,id);c._offer=d.d;me._fire('call',c);return}
+  if(!c)return;
+  if(d.s==='answer')c._rdesc(d.d).catch(()=>{});else if(d.s==='ice')c._ice(d.c);else if(d.s==='bye')c._end(false)};
+ me._vsig=vsig;
+ me.call=(remote,stream)=>{const id='v'+Math.random().toString(36).slice(2,10);const c=mkCall(remote,id);
+  (async()=>{try{stream.getTracks().forEach(t=>c._pc.addTrack(t,stream));const o=await c._pc.createOffer();await c._pc.setLocalDescription(o);c._sig({s:'offer',d:dsc(o)})}catch(e){c._fire('error',e);c._end(false)}})();return c};
  open();
 }
 window.Peer=function(id,opts){return RELAY?new RelayPeer(id):new RealPeer(id,opts)};
