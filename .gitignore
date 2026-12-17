@@ -1,0 +1,9 @@
+node_modules/
+build/
+.gradle/
+*.jks
+*.keystore
+keystore.properties
+local.properties
+release/
+.idea/

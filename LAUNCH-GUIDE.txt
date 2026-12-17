@@ -1,0 +1,41 @@
+TYCOON - LAUNCH GUIDE (plain version)
+
+WHAT YOU HAVE
+The game is just files. Put the files in this folder on any web host
+(Netlify, Vercel, GitHub Pages, your own server). Players open the web
+address and play. Online rooms run inside the room owner's browser.
+
+IT WORKS AS-IS
+Out of the box the game uses a free public "matchmaking" server to
+introduce players to each other, plus a local copy of the PeerJS library.
+That is fine for friends and small launches.
+
+IF MANY PEOPLE PLAY AT ONCE (hundreds+)
+1. Matchmaking server (recommended): ask any developer, or do this:
+     - install Node.js
+     - in the "server" folder run:  npm install peer
+     - then run:                    node peer-server.js
+     - put it behind https on a domain (any small VPS is enough)
+   Then open net-config.js and remove the // in front of the "broker"
+   line and fill in your domain.
+
+2. TURN server (for players on strict networks, about 10-15% of people):
+   rent one from a TURN provider (Twilio, Metered, Cloudflare Calls) or run
+   "coturn". Put its address, username and password in net-config.js on the
+   "ice" line.
+
+Nothing else needs to change in the game files.
+
+
+=== PLAYING WITH FRIENDS ON THE SAME WI-FI / LAN (recommended, most reliable) ===
+1. On the host computer, in this folder, run:   node server/lan-server.js 8802
+2. Everyone (host included) opens  http://<host-computer-LAN-IP>:8802/  in their browser.
+3. Host: "Host online game" -> "Open online room". Friends: "Join a friend" and type the code.
+This mode needs no internet and no WebRTC; messages go through that small server.
+(If the game is opened any other way, it falls back to internet play through the public PeerJS broker.)
+Voice chat works only in the internet (PeerJS) mode.
+
+=== PLAY ONLINE (quick match) ===
+When everyone opens the game from the same server link (node server/lan-server.js 8802), "Play Online" pairs
+people who press it at about the same time into one table. Seats nobody takes are filled with generated players.
+"Private Room" is only for people you invite (code or link); it never adds bots.

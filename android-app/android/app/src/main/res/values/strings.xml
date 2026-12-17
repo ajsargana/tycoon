@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">World Tycoon</string>
+    <string name="title_activity_main">World Tycoon</string>
+    <string name="package_name">com.worldtycoon.game</string>
+    <string name="custom_url_scheme">com.worldtycoon.game</string>
+</resources>

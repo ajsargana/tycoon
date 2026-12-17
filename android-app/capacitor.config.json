@@ -1,0 +1,21 @@
+{
+  "appId": "com.worldtycoon.game",
+  "appName": "World Tycoon",
+  "webDir": "www",
+  "backgroundColor": "#0f0c1a",
+  "android": {
+    "allowMixedContent": false,
+    "adjustMarginsForEdgeToEdge": "force"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#0f0c1a",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}
