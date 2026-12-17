@@ -405,6 +405,8 @@ body[data-theme=blueprint] .modal.lp::before{content:"";position:absolute;inset:
 .mm-t{text-align:center;margin:.6em 0 1em;opacity:.85;min-height:1.3em}
 #roomPill{position:fixed;left:10px;top:10px;z-index:60;display:none;align-items:center;gap:.45em;background:rgba(20,16,40,.88);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:.35em .9em;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);font-size:.95em}
 #roomPill b{letter-spacing:.2em;font-size:1.1em;color:#ffd166}
+body.has-room #boardWrap{margin-top:42px}
+body.has-room.fitboard .board{max-height:calc(100vh - 62px)}
 #aucPanel{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;width:min(94vw,380px);background:rgba(18,14,36,.96);color:#fff;border-radius:18px;padding:.7em .85em;box-shadow:0 10px 34px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.15);display:none}
 #aucPanel .ah{display:flex;align-items:center;gap:.5em;font-weight:800}
 #aucPanel .ad{width:.9em;height:.9em;border-radius:50%;flex:none}
@@ -2870,11 +2872,11 @@ else{
 
 /* the room code stays on screen during the game */
 setInterval(()=>{let e=document.getElementById('roomPill');
- if(!NET.code||NET.role==='local'||!G||!G.players){if(e)e.style.display='none';return}
+ if(!NET.code||NET.role==='local'||!G||!G.players){if(e)e.style.display='none';document.body.classList.remove('has-room');return}
  if(!e){e=document.createElement('div');e.id='roomPill';e.title='Tap to copy the invite link';document.body.append(e);
   e.onclick=()=>{const l=shareBase()?`${shareBase()}?join=${NET.code}`:NET.code;
    try{navigator.clipboard.writeText(l).then(()=>toast('📋 Invite link copied'),()=>prompt('Copy this invite link:',l))}catch(_){prompt('Copy this invite link:',l)}}}
- const h=`🔑 Room <b>${esc(NET.code)}</b> 📋`;if(e._h!==h){e._h=h;e.innerHTML=h}e.style.display='flex'},1000);
+ const h=`🔑 Room <b>${esc(NET.code)}</b> 📋`;if(e._h!==h){e._h=h;e.innerHTML=h}e.style.display='flex';document.body.classList.add('has-room')},1000);
 /* heartbeat: a guest that goes silent for 40 s is treated as disconnected (closing a tab doesn't always tell the host) */
 WT.every(()=>{if(NET.role==='client'&&NET.conn&&NET.conn.open)try{NET.conn.send({t:'hb'})}catch(_){}},5000);
 WT.every(()=>{if(NET.role!=='host'||!G||!G.players||G.over)return;
