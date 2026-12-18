@@ -1,6 +1,6 @@
 /* Tycoon service worker: serves the game shell and static assets from the browser cache so repeat visits
    need (almost) no server requests. The multiplayer relay (/r/*) is never touched. Bump V to force a refresh. */
-const V = 'tycoon-v1';
+const V = 'tycoon-v2';
 const PRE = ['/', '/art.js', '/peerjs.min.js', '/net-config.js', '/site.webmanifest', '/icon-192.png', '/favicon.ico'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(PRE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

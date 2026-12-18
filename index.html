@@ -103,7 +103,7 @@ body[data-theme=candy]::before{content:"";position:fixed;inset:0;background:radi
 body[data-theme=luxe]::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(45deg,#d4af3706 0 2px,transparent 2px 18px);pointer-events:none}
 h1,h2,h3,.btn,.logo{font-family:var(--font-h);font-weight:700}
 body[data-theme=retro] h1,body[data-theme=retro] h2,body[data-theme=retro] h3,body[data-theme=retro] .btn,body[data-theme=retro] .logo{font-weight:400}
-#boardWrap{--bs:min(calc(100vh - 20px),calc(100vw - 536px));--rx:0deg;--rz:0deg;--zoom:1;--hf:0;flex:none;width:var(--bs);height:calc(var(--bs)*(1 - var(--hf)));display:grid;place-items:center;perspective:3600px;perspective-origin:50% 40%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#boardWrap{--bs:min(calc(100vh - 64px),calc(100vw - 536px));--rx:0deg;--rz:0deg;--zoom:1;--hf:0;flex:none;width:var(--bs);height:calc(var(--bs)*(1 - var(--hf)));display:grid;place-items:center;perspective:3600px;perspective-origin:50% 40%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #boardWrap.drag{cursor:grabbing}
 #boardWrap.shake{animation:cshake .35s}
 @keyframes cshake{0%,100%{translate:0 0}20%{translate:4px -5px}40%{translate:-4px 3px}60%{translate:3px 2px}80%{translate:-2px -2px}}
@@ -480,14 +480,14 @@ body[data-theme=retro] .setup h1{font-size:1.3em}
 
 /* ============================ 3D PAWNS & FX ============================ */
 #tokens{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;transform:translateZ(.7em)}
-.pawn{position:absolute;width:0;height:0;transform-style:preserve-3d;transition:left .2s linear,top .2s linear;margin-left:calc(var(--ox,0)*1em);margin-top:calc(var(--oy,0)*1em)}
+.pawn{position:absolute;width:0;height:0;transform-style:preserve-3d;transition:left .2s linear,top .2s linear,margin .2s linear;will-change:left,top;margin-left:calc(var(--ox,0)*1em);margin-top:calc(var(--oy,0)*1em)}
 .pawn .shad{position:absolute;left:-1.1em;top:-.45em;width:2.2em;height:.9em;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%)}
 .pawn .bd,.ft .bd{position:absolute;transform-origin:50% 100%;transform:rotateZ(calc(var(--rz)*-1)) rotateX(calc(var(--rx)*-1))}
 .pawn .bd{left:-1.2em;top:-3.2em;width:2.4em;height:3.2em}
 .pawn .hp{position:absolute;inset:0}
 .pawn .hp{transform-origin:50% 100%}
-.pawn.hop .hp{animation:hop .2s cubic-bezier(.3,.6,.5,1)}
-@keyframes hop{0%{transform:scale(1.1,.9)}45%{transform:translateY(-1.25em) scale(.93,1.08)}80%{transform:translateY(-.1em) scale(1.06,.94)}100%{transform:none}}
+.pawn.hop .hp{animation:hop .2s ease-in-out}
+@keyframes hop{0%,100%{transform:none}50%{transform:translateY(-.7em)}}
 .pawn .face{position:absolute;left:.05em;top:.1em;width:2.3em;height:2.3em;border-radius:var(--tokr);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),transparent 45%),var(--pc);border:0;display:grid;place-items:center;box-shadow:0 .25em .6em rgba(0,0,0,.4);pointer-events:auto;cursor:pointer}
 .pawn .face span{font-size:1.15em;line-height:1}
 .pawn .stem{display:none;position:absolute;left:50%;bottom:0;width:.75em;height:1.05em;transform:translateX(-50%);background:linear-gradient(var(--pc),rgba(0,0,0,.65));clip-path:polygon(28% 0,72% 0,100% 100%,0 100%)}
@@ -520,7 +520,7 @@ body[data-theme=retro] .setup h1{font-size:1.3em}
 
 /* ============================ SLIM 3-COLUMN LAYOUT ============================ */
 html,body{height:100%;overflow:hidden}
-#app{display:grid;grid-template-columns:var(--lw) auto var(--rw);gap:12px;padding:10px;height:100vh;min-height:0;align-items:center;justify-content:center;--lw:232px;--rw:262px}
+#app{display:grid;grid-template-columns:var(--lw) auto var(--rw);gap:12px;padding:10px 10px 44px;box-sizing:border-box;height:100vh;min-height:0;align-items:center;justify-content:center;--lw:232px;--rw:262px}
 #left,#side{width:auto;height:calc(100vh - 20px);max-height:none;display:flex;flex-direction:column;gap:10px;min-height:0}
 .tools{display:flex;gap:.3em}
 .ibtn:disabled{opacity:.35;cursor:not-allowed}
@@ -584,7 +584,8 @@ body[data-theme=retro] .actbar .btn{font-size:.7em;border-radius:0}
 #awaybar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:90;background:#8e44ad;color:#fff;padding:.7em 1.1em;border-radius:14px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:92vw;text-align:center}
 #debtbar{position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:80;display:none;flex-direction:column;gap:.35em;align-items:center;text-align:center;background:#7a1f1f;color:#fff;border:2px solid #ff8a80;border-radius:14px;padding:.55em .9em;box-shadow:0 8px 28px rgba(0,0,0,.55);font-size:13px;width:min(560px,92vw)}
 #debtbar .dbt{font-size:1.1em}#debtbar .dbs{opacity:.9;font-size:.92em}#debtbar .dbb{display:flex;gap:.5em;flex-wrap:wrap;justify-content:center}
-#tmrPlus{margin-left:.5em;font-weight:800;border-radius:99px;border:0;padding:.25em .8em;background:#27ae60;color:#fff;cursor:pointer}
+#tmrPlus,#tmrAsk{margin-left:.5em;font-weight:800;border-radius:99px;border:0;padding:.25em .8em;background:#27ae60;color:#fff;cursor:pointer}
+#tmrAsk{background:#e67e22}
 #mobTrade{position:fixed;top:8px;right:8px;z-index:70;display:none;box-shadow:0 4px 14px rgba(0,0,0,.45);border-radius:99px;padding:.5em .95em;font-size:14px}
 .mu{all:unset;cursor:pointer;opacity:.4;font-size:.95em;margin-left:.25em}.mu:hover{opacity:1;transform:scale(1.2)}.mu.on{opacity:1}
 #mobBar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;gap:8px;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.65) 40%)}
@@ -757,7 +758,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div id="app" role="main">
  <aside id="left" aria-label="Game controls and chat">
   <div class="card head"><h1>TYCOON<span style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"> - free online property trading board game</span></h1><p style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Tycoon is a free multiplayer property trading board game you play in your browser. Roll the dice, buy countries and properties, build, collect rent and bankrupt your rivals. Play online with friends in a private room or jump into a match, with no download or sign-up.</p>
-   <div class="tools"><button class="ibtn" id="zoomBtn" aria-label="Zoom board" title="Zoom the board in / out">🔍</button><button class="ibtn" id="camBtn" aria-label="Flat or 3D view" title="Flat / 3D view (drag the board to orbit, scroll to zoom)">🎥</button><button class="ibtn" id="quitBtn" aria-label="Resign or leave the game" title="Resign or leave the game">🏳️</button><button class="ibtn" id="ownBtn" aria-label="Owned tile style" title="Owned tile style: outline / full colour / flag">🚩</button><button class="ibtn" id="muteBtn" aria-label="Sound on or off" title="Sound">🔊</button><button class="ibtn" id="rulesBtn" aria-label="Room rules" title="Room rules (only the room owner can change them)">⚙️</button><button class="ibtn" id="helpBtn" aria-label="How to play" title="How to play">❔</button><button class="ibtn" id="newBtn" aria-label="New game" title="New game">⟲</button></div>
+   <div class="tools"><button class="ibtn" id="zoomBtn" aria-label="Zoom board" title="Zoom the board in / out">🔍</button><button class="ibtn" id="quitBtn" aria-label="Resign or leave the game" title="Resign or leave the game">🏳️</button><button class="ibtn" id="ownBtn" aria-label="Owned tile style" title="Owned tile style: outline / full colour / flag">🚩</button><button class="ibtn" id="muteBtn" aria-label="Sound on or off" title="Sound">🔊</button><button class="ibtn" id="rulesBtn" aria-label="Room rules" title="Room rules (only the room owner can change them)">⚙️</button><button class="ibtn" id="helpBtn" aria-label="How to play" title="How to play">❔</button><button class="ibtn" id="newBtn" aria-label="New game" title="New game">⟲</button></div>
    <div class="sws" id="sws"></div>
   </div>
   <div class="card" id="chatbox">
@@ -859,7 +860,7 @@ window.Peer=function(id,opts){return RELAY?new RelayPeer(id):new RealPeer(id,opt
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const $$=n=>'$'+n.toLocaleString();
+const $$=n=>(n<0?'-$'+(-n).toLocaleString():'$'+n.toLocaleString());
 const NET={role:'local',conns:[],pending:new Map(),rpcs:new Map(),seq:0,me:null,conn:null,peer:null,code:null,redraw:null,localWait:false};
 function bcast(m){NET.conns.forEach(c=>{try{if(c.open)c.send(m)}catch(e){}})}
 
@@ -1155,7 +1156,7 @@ function render(){
  const MEP=myP();
  $('#players').innerHTML=G.players.map((p,i)=>{
   const chips=T.filter(t=>t.owner===p.id).sort((a,b)=>a.i-b.i).map(t=>`<i class="chip ${t.mort?'m':''}" style="background:var(--g-${t.group});${t.mort?'border-color:var(--g-'+t.group+')':''}" data-ti="${t.i}" title="${esc(t.name)}"></i>`).join('');
-  return`<div class="pl ${i===G.cur&&p.alive?'cur':''} ${p.alive?'':'dead'} ${(MEP&&p.id===MEP.id)?'me':''}" data-pid="${p.id}" style="--pc:${p.color}">${(MEP&&p.id===MEP.id)?'<button class="door" data-door="1" data-plain="1" title="Leave the game">🚪</button>':''}<div class="av">${EYES}<b class="tk">${p.emoji}</b></div><div class="nm">${p.owner&&NET.role!=='local'?'<span class="crown" title="Room owner">👑</span>':''}${esc(p.name)} <em>${p.away?'📡':(p.ai&&!R.room)?'🤖':'👤'}${p.quit&&!p.alive?' 👀':''}${p.jail?' ⛓️':''}${p.goojf.length?' 🎟️×'+p.goojf.length:''}</em>${(MEP&&p.id!==MEP.id)?`<button class="mu ${MUTED.has(p.name.toLowerCase())?'on':''}" data-mute="${p.id}" title="${MUTED.has(p.name.toLowerCase())?'Unmute':'Mute'} ${esc(p.name)}">${MUTED.has(p.name.toLowerCase())?'🔇':'🔈'}</button>`:''}${canKick(p)?`<button class="kb" data-kick="${p.id}" title="Vote to kick ${esc(p.name)}">🥾</button>`:''}</div><div class="cash">${p.alive?$$(p.cash):'OUT'}</div><div class="chips">${chips}</div></div>`}).join('');
+  return`<div class="pl ${i===G.cur&&p.alive?'cur':''} ${p.alive?'':'dead'} ${(MEP&&p.id===MEP.id)?'me':''}" data-pid="${p.id}" style="--pc:${p.color}">${(MEP&&p.id===MEP.id)?'<button class="door" data-door="1" data-plain="1" title="Leave the game">🚪</button>':''}<div class="av">${EYES}<b class="tk">${p.emoji}</b></div><div class="nm">${p.owner&&NET.role!=='local'?'<span class="crown" title="Room owner">👑</span>':''}${esc(p.name)} <em>${p.away?'📡':(p.ai&&!R.room)?'🤖':'👤'}${p.quit&&!p.alive?' 👀':''}${p.jail?' ⛓️':''}${p.goojf.length?' 🎟️×'+p.goojf.length:''}</em>${(MEP&&p.id!==MEP.id)?`<button class="mu ${MUTED.has(p.name.toLowerCase())?'on':''}" data-mute="${p.id}" title="${MUTED.has(p.name.toLowerCase())?'Unmute':'Mute'} ${esc(p.name)}">${MUTED.has(p.name.toLowerCase())?'🔇':'🔈'}</button>`:''}${canKick(p)?`<button class="kb" data-kick="${p.id}" title="Vote to kick ${esc(p.name)}">🥾</button>`:''}</div><div class="cash" ${p.alive&&p.debt>p.cash?'style="color:#ff4d4d"':''}>${p.alive?$$(p.debt>p.cash?p.cash-p.debt:p.cash):'OUT'}</div><div class="chips">${chips}</div></div>`}).join('');
  const a=actor(),mp=myP();$('#tradeBtn').disabled=!(mp&&mp.alive&&!mp.quit)||alive().length<2;drawPop();vUI();applyHL();
  if(NET.role==='client'&&!NET.localWait){const b=$('#mainBtn');b.disabled=true;const me=G.players[NET.me];b.textContent=me&&!me.alive?'👀 Spectating':`⏳ ${G.players[G.cur].name}'s turn`}
  if(NET.redraw)NET.redraw();
@@ -1185,10 +1186,10 @@ async function ask0(p,spec){
 /* turn timer: an online human who does not answer in time gets the safe default; 3 timeouts in a row marks them away */
 async function ask(p,spec){
  if(p.away)return fbFor(spec);
- const ms=(R.timer|0)*1000,online=NET.role==='host'&&NET.conns.length>0;
+ const ms=(R.timer|0)*1000,online=NET.role==='host'&&(NET.conns.length>0||!!R.mmGame);
  if(!online||!ms||p.ai||p.quit||!p.alive)return ask0(p,spec);
  const lim=ms;
- G.deadline=Date.now()+lim;G.dlp=p.id;G.grants=0;scheduleSync();
+ G.deadline=Date.now()+lim;G.dlp=p.id;G.grants=0;G.asked=0;scheduleSync();
  let to,forced=false,over=false;const dlAt=G.deadline;
  const kill=new Promise(res=>{const chk=()=>{if(over)return;
   const dl=(G.dlp===p.id&&G.deadline)?G.deadline:dlAt;
@@ -1235,7 +1236,7 @@ async function rollDice(p){
 
 /* =============================== MOVEMENT =============================== */
 async function moveSteps(p,n){
- for(let i=0;i<n;i++){p.pos=(p.pos+1)%40;if(p.pos===0){p.cash+=R.go;sfx.cash();floatTxt(0,'GO +'+$$(R.go),'#5dff9a');log(`${pn(p)} passed GO, collects ${$$(R.go)}`,'#2ecc71');toast(`${p.emoji} ${p.name} passes GO +${$$(R.go)}`)}else sfx.step();render();await sleep(200)}
+ for(let i=0;i<n;i++){p.pos=(p.pos+1)%40;if(p.pos===0){const gv=i===n-1?Math.round(R.go*1.5):R.go;p.cash+=gv;sfx.cash();floatTxt(0,'GO +'+$$(gv),'#5dff9a');log(`${pn(p)} ${i===n-1?'landed exactly on GO, bonus salary':'passed GO, collects'} ${$$(gv)}`,'#2ecc71');toast(`${p.emoji} ${p.name} ${i===n-1?'lands on GO':'passes GO'} +${$$(gv)}`)}else sfx.step();if(p.pos===0)render();else renderPawns();await sleep(200)}
 }
 async function moveTo(p,target){const n=(target-p.pos+40)%40;await moveSteps(p,n||0)}
 async function goTo(p,target,opt){await moveTo(p,target);await land(p,opt)}
@@ -1247,7 +1248,7 @@ async function pay(p,amt,to){
  if(p.cash<amt){
   if(p.ai)aiLiquidate(p,amt);
   else{setStatus(`💸 <b>${esc(p.name)}</b> owes ${$$(amt)}${to?' to <b>'+esc(to.name)+'</b>':''} and must raise ${$$(amt-p.cash)} — mortgage, sell buildings or trade`);
-   const r=await ask(p,{kind:'debt',need:amt,toName:to?to.name:'the bank'});if(r==='bankrupt'){bankrupt(p,to);return false}}
+   p.debt=amt;render();const r=await ask(p,{kind:'debt',need:amt,toName:to?to.name:'the bank'});p.debt=0;render();if(r==='bankrupt'){bankrupt(p,to);return false}}
  }
  if(p.cash>=amt){p.cash-=amt;if(to)to.cash+=amt;else if(R.vacationTax&&G){G.pot=(G.pot||0)+amt;refreshPark()}sfx.pay();floatTxt(p.pos,'-'+$$(amt),'#ff6b6b');if(to)burst(p.pos,['💸'],7);if(to)setTimeout(()=>floatTxt(to.pos,'+'+$$(amt),'#5dff9a'),400);render();return true}
  bankrupt(p,to);return false;
@@ -1703,7 +1704,7 @@ async function land(p,opt={}){
    log(`${pn(p)} pays ${$$(r)} rent to ${pn(o)} for ${t.name}`,'#c0392b');toast(`${p.emoji} ${p.name} pays ${$$(r)} → ${o.emoji} ${o.name}`);
    await sleep(humansIn()?900:500);if(p.ai)botSay('rentPay',{b:p,vars:{who:o.name,amt:$$(r)},p:r>250?.8:.3});else if(o.ai)botSay('rentGot',{b:o,vars:{who:p.name,amt:$$(r)},p:r>250?.85:.35});await pay(p,r,o);
   }
- }else if(t.type==='tax'){log(`${pn(p)} pays ${t.name} ${$$(t.price)}`,'#c0392b');await sleep(400);await pay(p,t.price,null)}
+ }else if(t.type==='tax'){const amt=p.pos===4?Math.max(0,Math.round(p.cash*.1)):t.price;log(`${pn(p)} pays ${t.name} ${$$(amt)}${p.pos===4?' (10% of all their cash)':''}`,'#c0392b');await sleep(400);await pay(p,amt,null)}
  else if(t.type==='park'&&R.vacationTax&&G&&G.pot>0){const pot=G.pot;G.pot=0;refreshPark();log(`🏖️ ${pn(p)} collects the ${V.park} pot of <b>${$$(pot)}</b>!`,'#27ae60');toast(`${p.emoji} ${p.name} wins ${$$(pot)} on ${V.park}!`);burst(20,['💰','✨','🪙'],14);await sleep(400);gain(p,pot)}
  else if(t.type==='gotojail')await sendJail(p);
  else if(t.type==='chance'||t.type==='cc')await drawCard(p,t.type);
@@ -1885,6 +1886,7 @@ function hostMsg(c,d){
  else if(d.t==='resign'){const p=G&&G.players?G.players[c.pid]:null;if(p)resignPlayer(p)}
  else if(d.t==='kick'&&c.pid!=null)hostKick(c.pid,+d.tid)
  else if(d.t==='vcast'&&c.pid!=null)handleVote(c.pid,d.id,!!d.v)
+ else if(d.t==='ask'){if(c.pid!=null&&G&&G.players&&G.dlp===c.pid&&!G.asked&&G.deadline&&G.deadline>Date.now()){G.asked=1;toast(`🙏 ${G.players[c.pid].name} asks for +1 minute`)}}
  else if(d.t==='grant'){if(c.pid!=null&&G&&G.players&&!flooded(c,'grant',3,10000))grantTime(c.pid)}
  else if(d.t==='cmd'){const p=G&&G.players[c.pid];if(p&&p.alive&&'bsmu'.includes(String(d.a)[0]||'-')&&String(d.a).length===1&&!flooded(c,'cmd',20,3000))applyCmd(p,d.a,+d.i)}
  else if(d.t==='rpc'){const p=G&&G.players[c.pid];
@@ -1894,7 +1896,7 @@ function hostMsg(c,d){
 /* any other player can give a slow or absent player one more minute */
 function grantTime(fromPid){
  const who=G&&G.players?G.players[fromPid]:null;if(!who||!who.alive||who.quit||who.ai)return false;
- if(G.deadline&&G.deadline>Date.now()&&G.dlp!==fromPid&&(G.grants||0)<6){const t=G.players[G.dlp];G.deadline+=60000;G.grants=(G.grants||0)+1;log(`⏱️ ${pn(who)} gave ${t?pn(t):'the player'} +1 minute`,'#27ae60');toast(`⏱️ ${who.name} gave ${t?t.name:'them'} +1 min`);scheduleSync();return true}
+ if(G.deadline&&G.deadline>Date.now()&&G.dlp!==fromPid&&(G.grants||0)<1){const t=G.players[G.dlp];G.deadline+=60000;G.grants=(G.grants||0)+1;log(`⏱️ ${pn(who)} gave ${t?pn(t):'the player'} +1 minute`,'#27ae60');toast(`⏱️ ${who.name} gave ${t?t.name:'them'} +1 min`);scheduleSync();return true}
  const a=G.players.find(q=>q.alive&&!q.quit&&q.away&&q.id!==fromPid&&q.tok&&!q.conn&&q.awaySince);
  if(a){a.awaySince+=60000;log(`⏱️ ${pn(who)} gave ${pn(a)} +1 minute to reconnect`,'#27ae60');toast(`⏱️ ${who.name} gave ${a.name} +1 min to reconnect`);return true}
  return false}
@@ -2269,7 +2271,7 @@ function showSetup(){
   };
   const doGo=()=>{
    if(!AC)try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}
-   const priv=mode==='host';
+   const priv=mode==='host';R.mmGame=mode==='mm'?1:0;if(mode==='mm'&&!R.timer)R.timer=120;
    if(priv){const got=cfg.slice(0,n).filter((c,i)=>i===0||(c.type==='online'&&c.conn&&c.conn.open)).length;if(got<2){toast('Wait for at least one friend to join first');return}}
    close(cfg.slice(0,n).filter((c,i)=>!(priv&&i>0&&!(c.type==='online'&&c.conn&&c.conn.open))).map((c,i)=>c.type==='online'&&c.conn?{name:c.joined,ai:false,remote:true,conn:c.conn,color:c.color,tok:c.tok}:{name:((c.name||'').trim()||(i?names[i]:'Host')),ai:c.type!=='human',color:c.color}))};
   draw();
@@ -2841,7 +2843,7 @@ document.addEventListener('mouseover',e=>{const pl=e.target.closest&&e.target.cl
 $('#sws').innerHTML=THEMES.map(t=>`<button class="sw" data-theme="${t.id}" title="${t.name}" style="background:linear-gradient(135deg,var(--board) 50%,var(--accent) 50%)"></button>`).join('');
 $('#sws').onclick=e=>{const b=e.target.closest('.sw');if(b)setTheme(b.dataset.theme)};
 $('#zoomBtn').onclick=()=>{document.body.classList.toggle('fitboard');setTimeout(()=>{fitTiles();followPawn(true)},60)};
-$('#camBtn').onclick=()=>{CAM.trx=CAM.trx>5?0:14;CAM.trz=0};
+
 $('#muteBtn').onclick=e=>{muted=!muted;e.currentTarget.textContent=muted?'🔇':'🔊'};
 $('#newBtn').onclick=()=>{if(confirm('Leave this game and start over?')){LEAVING=true;location.reload()}};
 $('#tradeBtn').onclick=()=>{const p=myP();if(!p||!p.alive)return;tradeHub(p)};
@@ -2886,7 +2888,7 @@ function floatTxt(i,text,color){
  const e=el('div','ft');e.style.left=x+'%';e.style.top=y+'%';e.style.setProperty('--c',color||'#fff');
  e.innerHTML=`<div class="bd"><span class="tx">${esc(text)}</span></div>`;L.append(e);setTimeout(()=>e.remove(),1800);
 }
-function camTick(t){
+function camTick(t){CAM.trx=CAM.trz=CAM.rx=CAM.rz=0;
  if(innerWidth<=700&&!CAM.drag)return;/* phones use the flat 2D board: no per-frame camera work */
  CAM.rx+=(CAM.trx-CAM.rx)*.09;CAM.rz+=(CAM.trz-CAM.rz)*.09;
  const w=$('#boardWrap');if(!w)return;const tilted=CAM.rx>4,sway=0;w.classList.toggle('flatcam',CAM.rx<.4&&Math.abs(CAM.rz)<.4&&!CAM.drag);
@@ -2896,13 +2898,13 @@ function camTick(t){
 }
 (function camInput(){
  const w=$('#boardWrap');let sx=0,sy=0,down=false,moved=false;
- w.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;sx=e.clientX;sy=e.clientY;down=true;moved=false});
+ w.addEventListener('pointerdown',e=>{return;if(e.pointerType==='touch')return;sx=e.clientX;sy=e.clientY;down=true;moved=false});
  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;w.classList.add('drag');CAM.drag=true;
   CAM.trz+=dx*.35;CAM.trx=Math.max(0,Math.min(72,CAM.trx-dy*.25));CAM.rz=CAM.trz;CAM.rx=CAM.trx;sx=e.clientX;sy=e.clientY});
  addEventListener('pointerup',()=>{if(!down)return;down=false;w.classList.remove('drag');CAM.drag=false;if(moved)w._jd=Date.now()});
  w.addEventListener('click',e=>{if(Date.now()-(w._jd||0)<250){e.stopPropagation();e.preventDefault()}},true);
  w.addEventListener('wheel',e=>{e.preventDefault();CAM.zoom=Math.max(.6,Math.min(1.7,CAM.zoom-e.deltaY*.0008));w.style.setProperty('--zoom',CAM.zoom.toFixed(3))},{passive:false});
- w.addEventListener('dblclick',()=>{CAM.trx=CAM.trx>5?0:24;CAM.trz=0});
+ 
 })();
 /* themed ambient particles on a canvas behind the board */
 const BG=$('#bgfx'),bx=BG.getContext('2d');let PART=[];
@@ -2967,16 +2969,19 @@ let stuckN=0;WT.every(()=>{if(NET.role!=='client'||!G||!G.players||!NET.conn||!N
 setInterval(()=>{if(NET.role!=='host'||!G||!G.players||G.over||alive().length!==2)return;
  G.players.forEach(p=>{if(p.alive&&!p.quit&&p.tok&&p.away&&!p.conn&&p.awaySince&&Date.now()-p.awaySince>90000){log(`🏳️ ${pn(p)} did not come back — they forfeit`,'#c0392b');p.quit=true;settleQuits()}})},5000);
 /* turn timer pill + "I'm back" bar */
-const TM={end:0,pid:null};
+const TM={end:0,pid:null},GR={base:0,end:0,asked:0};
 function tmrPlus(e,show,label){let b=document.getElementById('tmrPlus');
- if(!b){b=document.createElement('button');b.id='tmrPlus';b.textContent='+1 min';b.title='Give them one more minute';b.onclick=()=>{if(NET.role==='client'){try{NET.conn.send({t:'grant'})}catch(_){}}else{const m=myP();if(m)grantTime(m.id)}};e.after(b)}
+ if(!b){b=document.createElement('button');b.id='tmrPlus';b.textContent='+1 min';b.title='Give them one more minute';b.onclick=()=>{GR.base=GR.end;if(NET.role==='client'){try{NET.conn.send({t:'grant'})}catch(_){}}else{const m=myP();if(m)grantTime(m.id)}};e.after(b)}
  b.textContent=label||'+1 min';const me=myP();b.style.display=(show&&me&&me.alive&&!me.quit&&G&&G.players&&G.players.filter(x=>!x.ai&&x.alive).length>1)?'':'none'}
+function tmrAsk(e,show){let b=document.getElementById('tmrAsk');
+ if(!b){b=document.createElement('button');b.id='tmrAsk';b.textContent='🙏 Ask for +1 min';b.onclick=()=>{GR.asked=GR.end;b.style.display='none';if(NET.role==='client'){try{NET.conn.send({t:'ask'})}catch(_){}}else if(G&&G.dlp!=null&&!G.asked){G.asked=1;toast(`🙏 ${G.players[G.dlp].name} asks for +1 minute`)}};e.after(b);b.className=document.getElementById('tmrPlus')?document.getElementById('tmrPlus').className:''}
+ b.style.display=(show&&GR.asked!==GR.end)?'':'none'}
 setInterval(()=>{let e=document.getElementById('tmr');
  let end=0,pid=null;if(G){if(NET.role==='client'){end=TM.end;pid=TM.pid}else if(G.deadline){end=G.deadline;pid=G.dlp}}
  if(!e){const st=document.getElementById('status');if(!st||!st.parentElement)return;e=document.createElement('div');e.id='tmr';st.parentElement.insertBefore(e,st.nextSibling)}
- if(!end||end<Date.now()){e.style.display='none';const aw=G&&G.players?G.players.find(x=>x.alive&&!x.quit&&x.away&&!x.ai&&!x.owner&&(NET.role!=='client'||x.id!==NET.me)):null;tmrPlus(e,!!aw,aw?'+1 min for '+aw.name+' to reconnect':'');return}
+ if(!end||end<Date.now()){e.style.display='none';tmrAsk(e,false);const aw=G&&G.players?G.players.find(x=>x.alive&&!x.quit&&x.away&&!x.ai&&!x.owner&&(NET.role!=='client'||x.id!==NET.me)):null;tmrPlus(e,!!aw,aw?'+1 min for '+aw.name+' to reconnect':'');return}
  const sec=Math.ceil((end-Date.now())/1000),q=G.players[pid],mine=q&&((NET.role==='client'&&q.id===NET.me)||(NET.role!=='client'&&!q.ai&&!q.remote));
- e.style.display='';e.className=sec<=10?'low':'';e.textContent=`⏱ ${mine?'Your time':(q?q.name:'')}: ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;tmrPlus(e,!mine&&!!q)},250);
+ e.style.display='';e.className=sec<=10?'low':'';e.textContent=`⏱ ${mine?'Your time':(q?q.name:'')}: ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;GR.end=end;tmrAsk(e,mine&&sec<=20);tmrPlus(e,!mine&&!!q&&sec<=20&&end!==GR.base&&end!==GR.base+60000)},250);
 document.addEventListener('pointerdown',()=>{if(G&&G.players&&NET.role==='host'){const q=G.players.find(x=>!x.ai&&!x.remote&&x.away&&x.owner);if(q){q.away=false;q.strikes=0;log(`👋 ${pn(q)} is back`,'#27ae60')}}});
 document.addEventListener('pointerdown',e=>{if(NET.away&&e.target.closest&&e.target.closest('#awaybar')){NET.away=false;const b=document.getElementById('awaybar');if(b)b.remove();if(NET.conn&&NET.conn.open)NET.conn.send({t:'back'})}});
 /* phone: an always-visible action bar mirrors the Roll / Buy / Auction buttons that sit in the board centre */
