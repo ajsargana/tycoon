@@ -8,3 +8,4 @@ local.properties
 release/
 .idea/
 .kotlin/
+server/.journal-secret

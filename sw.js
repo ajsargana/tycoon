@@ -1,6 +1,6 @@
 /* Tycoon service worker: serves the game shell and static assets from the browser cache so repeat visits
    need (almost) no server requests. The multiplayer relay (/r/*) is never touched. Bump V to force a refresh. */
-const V = 'tycoon-v2';
+const V = 'tycoon-v4';
 const PRE = ['/', '/art.js', '/peerjs.min.js', '/net-config.js', '/site.webmanifest', '/icon-192.png', '/favicon.ico'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(PRE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -12,10 +12,11 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(V).then(async c => { const hit = await c.match(r); if (hit) return hit; const res = await fetch(r); if (res.ok) c.put(r, res.clone()); return res; }));
     return;
   }
-  const nav = r.mode === 'navigate';                      // pages and scripts: show the cached copy now, refresh it in the background
+  const nav = r.mode === 'navigate';                      // pages and scripts: always try the network first (so every player runs the same build as the host); the cached copy is only the offline fallback
   e.respondWith(caches.open(V).then(async c => {
     const hit = await c.match(r, { ignoreSearch: nav });
-    const net = fetch(r).then(res => { if (res.ok && res.status === 200) c.put(nav ? new Request(u.origin + u.pathname) : r, res.clone()); return res; }).catch(() => hit);
-    return hit || net;
+    const net = fetch(nav ? r.url : r, { cache: 'no-cache' }).then(res => { if (res.ok && res.status === 200) c.put(nav ? new Request(u.origin + u.pathname) : r, res.clone()); return res; });
+    if (!hit) return net;
+    return Promise.race([net, new Promise((_, rej) => setTimeout(rej, 4000))]).catch(() => hit);
   }));
 });
