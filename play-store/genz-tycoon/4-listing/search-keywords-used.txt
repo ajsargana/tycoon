@@ -1,0 +1,11 @@
+Google Play has no hidden keyword box. It reads the title, short description and full description.
+These phrases are already worked into the text:
+
+board game, online board game, multiplayer board game, voice chat, voice chat board game,
+property trading board game, buy property, collect rent, landlord, houses and hotels, auctions,
+trade, tycoon, dice, dice games, business games, money games, strategy games, classic board games,
+play with friends, play online with friends, friends and family, family game night, private rooms,
+2 to 6 players, play solo, play against the computer
+
+Do not paste this list into the description. Google treats keyword lists as spam and can reject the app.
+Do not add "Monopoly" or other companies' game names.

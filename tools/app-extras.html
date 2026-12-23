@@ -1,0 +1,53 @@
+<style>
+.is-app .lp-legal{display:block}.lp-legal{text-align:center;font-size:12px;padding:10px;opacity:.8}.lp-legal a{color:#c9b8ff;margin:0 .5em}
+.rpt-row{display:flex;gap:.5em;align-items:center;justify-content:space-between;margin:.45em 0}
+#rptBtn{margin-left:auto}
+#terms{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(8,6,18,.88);padding:16px}
+#terms>div{max-width:440px;max-height:92vh;overflow:auto;background:#1d1830;color:#efeaff;border:1px solid #3a3260;border-radius:18px;padding:20px;font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+#terms h2{margin:0 0 .5em;color:#fff;font-size:20px}#terms ul{padding-left:1.2em;margin:.5em 0}#terms a{color:#c9b8ff}
+#terms button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:99px;background:#7c5cff;color:#fff;font:800 16px system-ui,sans-serif}
+.modal h2,.pl .cash{color:var(--panel-ink)}
+#vcBtn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;white-space:nowrap}
+#vring{width:min(420px,92vw)!important;box-sizing:border-box}#vring>div{flex:1}
+</style>
+<script>
+/* ===== Android app extras: back button, report player, update notice ===== */
+(function(){
+ document.documentElement.classList.add('is-app');
+ var MAIL='aj.sargana@gmail.com',STORE='https://play.google.com/store/apps/details?id=com.worldtycoon.game';
+ var ext=function(u){window.open(u,'_blank')};
+ /* the site reloads itself when it is older than the host; an installed app must be updated instead */
+ window.needReload=async function(){modal({title:'🔄 Update needed',body:'<p>The room owner has a newer version of the game. Update World Tycoon on Google Play, then join again.</p>',buttons:[{label:'Open Google Play',value:1},{label:'Close',value:0}]}).then(function(v){if(v)ext(STORE)})};
+ /* report: opens the player\'s own mail app with the details filled in; nothing is sent automatically */
+ var last=[];var oc=window.addChat;
+ window.addChat=function(n,e,c,m,sys){if(!sys){last.push(n+': '+m);if(last.length>15)last.shift()}return oc.apply(this,arguments)};
+ function report(q){var b='Player reported: '+q.name+'\nRoom: '+(NET.code||'-')+'\nTime: '+new Date().toISOString()+'\nReason (abusive chat / voice / name / cheating): \n\nRecent chat:\n'+last.join('\n');
+  if(!MUTED.has(q.name.toLowerCase()))toggleMute(q.id);
+  location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('World Tycoon - report player')+'&body='+encodeURIComponent(b)}
+ var rb=document.createElement('button');rb.id='rptBtn';rb.className='ibtn';rb.title='Report or mute a player';rb.setAttribute('aria-label','Report or mute a player');rb.textContent='🚨';
+ var vc=document.getElementById('voice');vc&&vc.append(rb);
+ rb.onclick=function(){var ps=(G&&G.players||[]).filter(function(q){return !q.ai&&!(myP()&&q.id===myP().id)});
+  if(!ps.length)return toast('No other people in this game');
+  modal({title:'🚨 Report a player',body:'<p>Reporting mutes the player for you and opens an email to us with the room details.</p>'+ps.map(function(q){return '<div class="rpt-row"><b>'+esc(q.name)+'</b><button class="btn sm" data-rpt="'+q.id+'">Report</button></div>'}).join(''),buttons:[{label:'Close',value:0}]})};
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rpt]');if(b){var q=G&&G.players[+b.dataset.rpt];if(q)report(q)}
+  var l=e.target.closest&&e.target.closest('[data-ext]');if(l){e.preventDefault();ext(l.dataset.ext)}});
+/*BRIDGE*/ /* until the website/server uses the new fantasy names, translate the text it sends for that world */
+ var NM=/*NAMES*/{},RX=new RegExp(Object.keys(NM).sort(function(a,b){return b.length-a.length}).map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|'),'g');
+ var tr=function(v,k){if(typeof v==='string')return k==='name'?v:v.replace(RX,function(x){return NM[x]});if(Array.isArray(v))return v.map(function(x){return tr(x)});if(v&&typeof v==='object'){var o={};for(var q in v)o[q]=tr(v[q],q);return o}return v};
+ var ocm=window.clientMsg;window.clientMsg=function(d){if(d&&d.t!=='chat'&&d.t!=='vnew'&&d.t!=='vlist'&&(W.id==='thrones'||d.world==='thrones'))d=tr(d);return ocm.call(this,d)};
+/*END*/ /* one-time community rules: must be accepted before any chat, voice or online play */
+ try{if(localStorage.getItem('tycoon-terms')!=='1'){var g=document.createElement('div');g.id='terms';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
+  g.innerHTML='<div><h2>Community rules</h2>You can chat and talk with other people in World Tycoon. To keep it friendly, you agree not to use names, chat or voice for:<ul><li>harassment, bullying, threats or hate speech</li><li>sexual content, or anything that endangers children</li><li>sharing private information, scams or spam</li><li>encouraging violence, self-harm or anything illegal</li></ul>Tap 🔇 next to a player to mute and block their chat and voice, or 🚨 to report them. We may stop players who break these rules from playing online.<br><br>Game money is pretend and has no real value. Read the <a href="#" data-ext="https://tycoongame.website/privacy">privacy policy</a>.<button>I am 13 or older and I agree</button></div>';
+  g.querySelector('button').onclick=function(){localStorage.setItem('tycoon-terms','1');g.remove()};document.body.append(g)}}catch(_){}
+ /* privacy + rules links on the start screen */
+ setInterval(function(){var w=document.querySelector('.setup.lp .lp-wrap');if(w&&!w.querySelector('.lp-legal')){var d=document.createElement('div');d.className='lp-legal';d.innerHTML='<a href="#" data-ext="https://tycoongame.website/privacy">Privacy policy</a>·<a href="#" data-ext="https://tycoongame.website/rules">Rules</a><br>Be kind in chat and voice. Abuse can be muted and reported.';w.append(d)}},500);
+ var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
+ var A=C.Plugins&&C.Plugins.App;if(!A)return;
+ A.addListener('backButton',function(){
+  var vis=function(e){return e&&e.offsetParent!==null};
+  var m=[].slice.call(document.querySelectorAll('.modal,.modal-bg,.overlay')).filter(vis).pop();
+  if(m){var b=[].slice.call(m.querySelectorAll('button')).filter(vis).find(function(x){return /^(✕|×|‹|←|close|cancel|back|stay|ok|got it)/i.test(x.textContent.trim())});if(b){b.click();return}}
+  A.minimizeApp();
+ });
+})();
+</script>
